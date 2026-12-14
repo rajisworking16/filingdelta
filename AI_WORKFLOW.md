@@ -16,6 +16,7 @@ This repo was built with AI coding tools (Claude Code and Codex) and is being le
 |---|---|---|---|---|
 | 2026-12-14 | docs/BUILD_GUIDE.md Step 1 (SEC rate limiter spec) | Specified a token bucket with capacity 8 refilling at 8/s, which lets about 16 requests through in the first second and breaks the 8 req/s cap. The first corrected version repeated the mistake. | Review | Capacity 1, 125 ms spacing; Step 1 test asserts 40 calls take at least 4.875 s and no 1-second window holds more than 8 calls, on a fake clock |
 | 2026-12-14 | fd/http.py | `SecClient(user_agent="")` treated the empty string as "not given" (`user_agent or load_user_agent()`) and silently fell back to `.env`, so an explicitly empty User-Agent was accepted | Test (`test_malformed_user_agent_rejected[]`) | Only `None` loads from `.env`; any given value is validated |
+| 2026-12-14 | fd/parse/html_to_text.py | First version dropped every `<table>`, following the "exclude tables" rule literally. WMT puts its Item headings ("ITEM 1A." / "RISK FACTORS") and its table of contents in layout tables, so no Item headings survived and every section would have been `item_not_found` | Run (real WMT 10-K text dump showed Part headings but zero Item headings) | Keep tables with at most one non-empty row or any Item/Part heading row as text; drop and count only data tables |
 
 ## Human-verified data
 - Golden questions verified by me against the filing text: [count] of [count] drafted

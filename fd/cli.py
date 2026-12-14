@@ -66,9 +66,12 @@ def fetch(ticker: str | None = TickerOpt) -> None:
 
 
 @app.command()
-def parse(ticker: str | None = TickerOpt) -> None:
+def parse(ticker: str | None = TickerOpt, form: str | None = FormOpt) -> None:
     """Extract Risk Factors and MD&A sections; quarantine failures."""
-    _todo("parse")
+    from fd.parse.stage import parse as run
+
+    counts = run(_con(), _tickers(ticker), [form] if form else None)
+    typer.echo(f"filings={counts['filings']} sections={counts['sections']} quarantined={counts['quarantined']}")
 
 
 @app.command()
