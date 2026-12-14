@@ -75,9 +75,12 @@ def parse(ticker: str | None = TickerOpt, form: str | None = FormOpt) -> None:
 
 
 @app.command()
-def chunk(ticker: str | None = TickerOpt) -> None:
+def chunk(ticker: str | None = TickerOpt, form: str | None = FormOpt) -> None:
     """Split sections into paragraphs with content-hash ids."""
-    _todo("chunk")
+    from fd.chunk import chunk as run
+
+    counts = run(_con(), _tickers(ticker), [form] if form else None)
+    typer.echo(f"sections={counts['sections']} chunks={counts['chunks']}")
 
 
 @app.command()
