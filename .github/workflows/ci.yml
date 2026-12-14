@@ -27,3 +27,20 @@ jobs:
         run: pytest -q -m "not ollama"
       - name: Eval gate
         run: fd gate
+
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Type-check and build the optional UI
+        run: |
+          npm ci
+          npm run build

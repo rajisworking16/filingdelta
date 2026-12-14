@@ -17,6 +17,8 @@ dependencies = [
     "python-dotenv==1.2.4",
     "numpy==2.5.5",
     "rapidfuzz==3.14.7",
+    "fastapi==0.168.1",
+    "uvicorn==0.57.0",
 ]
 
 [project.optional-dependencies]

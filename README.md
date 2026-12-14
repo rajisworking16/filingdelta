@@ -48,6 +48,10 @@ make run                         # full pipeline for all ten companies
 make evals                       # local eval run (needs Ollama)
 ```
 
+### Optional API and UI
+
+`make api` serves `POST /ask`, `GET /filings` and `GET /report/{accession}` on 127.0.0.1:8000 (thin wrappers over the CLI's functions). `make web` starts a small React + TypeScript page with two tabs, Ask (answer, citations with sec.gov links, checker badges) and What changed (pick a company and filing, read the report). Both show: Not investment advice. Research and portfolio project built on public SEC filings.
+
 ## SEC fair-access compliance
 
 All requests to `sec.gov` and `data.sec.gov` go through `fd/http.py`, and no other module talks to the SEC.
