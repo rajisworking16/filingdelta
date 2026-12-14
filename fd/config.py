@@ -1,0 +1,113 @@
+"""Project configuration: companies, forms, target items, limits, model names, paths.
+
+Everything tunable lives here so other modules don't hard-code numbers. Changing this
+file changes the eval freshness hash (see fd/evals), which is intended: config changes
+can change results.
+"""
+
+from __future__ import annotations
+
+import os
+from pathlib import Path
+
+# --- Companies (CIKs from docs/SETUP_REPORT.md, sec.gov company_tickers.json) ---
+COMPANIES: dict[str, int] = {
+    "WMT": 104169,
+    "TGT": 27419,
+    "COST": 909832,
+    "KR": 56873,
+    "HD": 354950,
+    "LOW": 60667,
+    "AMZN": 1018724,
+    "BBY": 764478,
+    "DG": 29534,
+    "DLTR": 935703,
+}
+
+# Name aliases used by rule-based ticker detection in questions (fd/retrieve.py).
+TICKER_ALIASES: dict[str, list[str]] = {
+    "WMT": ["walmart", "wmt", "wal-mart", "sam's club"],
+    "TGT": ["target", "tgt"],
+    "COST": ["costco", "cost"],
+    "KR": ["kroger", "kr"],
+    "HD": ["home depot", "hd"],
+    "LOW": ["lowe's", "lowes", "lowe’s", "low"],
+    "AMZN": ["amazon", "amzn", "aws"],
+    "BBY": ["best buy", "bby"],
+    "DG": ["dollar general", "dg"],
+    "DLTR": ["dollar tree", "dltr", "family dollar"],
+}
+
+# --- Forms and how many of each to keep per company ---
+FORMS: list[str] = ["10-K", "10-Q"]
+KEEP_LATEST: dict[str, int] = {"10-K": 3, "10-Q": 4}
+
+# Target items per form. 10-Q items are prefixed with their Part.
+TARGET_ITEMS: dict[str, list[str]] = {
+    "10-K": ["1A", "7"],
+    "10-Q": ["I-2", "II-1A"],
+}
+
+# --- SEC fair access ---
+MAX_RPS: float = 8.0  # token bucket refill rate; capacity is 1 (125 ms spacing)
+HTTP_MAX_TRIES: int = 6
+HTTP_BACKOFF_CAP_S: float = 60.0
+HTTP_TIMEOUT_S: float = 60.0
+
+# --- Parsing ---
+MIN_SECTION_CHARS: int = 1500  # below this a section is "short" (ok_reference or item_empty)
+REFERENCE_MAX_CHARS: int = 6000  # a short section may be ok_reference if it says "no material change"
+
+# --- Chunking (frozen once golden items are verified; see docs/BUILD_GUIDE.md Step 3) ---
+CHUNK_WORD_CAP: int = 300  # ~400 tokens, far under nomic-embed-text's 2048-token context
+SHORT_LINE_WORDS: int = 25  # lines shorter than this merge into the next paragraph
+CHUNKING_VERSION: str = "v1"
+
+# --- Models (local Ollama by default) ---
+OLLAMA_HOST: str = os.getenv("OLLAMA_HOST", "http://localhost:11434")
+EMBED_MODEL: str = os.getenv("FD_EMBED_MODEL", "nomic-embed-text")
+GEN_MODEL: str = os.getenv("FD_GEN_MODEL", "qwen2.5:7b")
+EMBED_DIM: int = 768
+EMBED_BATCH: int = 32
+EMBED_PREFIX_VERSION: str = "v1"
+GEN_SEED: int = 42
+GEN_TEMPERATURE: float = 0.0
+GROQ_MODEL: str = "llama-3.1-8b-instant"  # optional generation fallback, off by default
+
+
+def embed_spec(kind: str = "search_document") -> str:
+    """Cache key for vectors: model + prefix kind + version. Changing any part forces re-embed."""
+    return f"{EMBED_MODEL}|{kind}|{EMBED_PREFIX_VERSION}"
+
+
+# --- Diff ---
+MODIFIED_THRESHOLD: float = 0.90  # PLACEHOLDER until tuned on hand labels (evals/change_labels.yaml)
+NEAR_MISS_MARGIN: float = 0.10  # lexical_ratio is recorded for pairs within this margin below the threshold
+
+# --- Retrieval ---
+TOP_K: int = 5
+
+# --- Hardware note for eval results JSON (typed once, not measured) ---
+HARDWARE_NOTE: str = "MacBook Air (Mac17,3), Apple M5, 24 GB RAM"
+
+# --- Paths ---
+REPO_ROOT: Path = Path(__file__).resolve().parent.parent
+DATA_DIR: Path = Path(os.getenv("FD_DATA_DIR", REPO_ROOT / "data"))
+RAW_DIR: Path = DATA_DIR / "raw"
+SUBMISSIONS_DIR: Path = RAW_DIR / "submissions"
+DB_PATH: Path = Path(os.getenv("FD_DB_PATH", DATA_DIR / "filingdelta.duckdb"))
+EVALS_DIR: Path = REPO_ROOT / "evals"
+
+
+def require_data_dir() -> Path:
+    """Stop with a clear message if data/ doesn't resolve to an existing directory.
+
+    Called by CLI commands (not at import), so tests on fixtures never need data/.
+    """
+    resolved = DATA_DIR.resolve()
+    if not resolved.is_dir():
+        raise SystemExit(
+            f"data directory not found: {DATA_DIR} -> {resolved}. "
+            "Create it (mkdir -p data/raw) or plug in the external drive it points to."
+        )
+    return resolved
