@@ -106,15 +106,20 @@ def embed(ticker: str | None = TickerOpt) -> None:
 
 
 @app.command()
-def diff(ticker: str | None = TickerOpt) -> None:
+def diff(ticker: str | None = TickerOpt, form: str | None = FormOpt) -> None:
     """Compare each filing with the previous same-form filing."""
-    _todo("diff")
+    from fd.diff import diff as run
+
+    counts = run(_con(), _tickers(ticker), [form] if form else None)
+    typer.echo(f"diffed={counts['diffed']} baseline={counts['baseline']} (filing/item pairs)")
 
 
 @app.command()
 def report(accession: str) -> None:
     """Print a Markdown 'what changed' report for one filing."""
-    _todo("report")
+    from fd.report import render_report
+
+    typer.echo(render_report(_con(), accession))
 
 
 @app.command()

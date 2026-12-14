@@ -1,7 +1,9 @@
 """Chunk: split each section into paragraphs with content-hash ids.
 
 Steps per section:
-1. Paragraphs = the block lines from parsing (one line per HTML block).
+1. Paragraphs = the block lines from parsing (one line per HTML block). A paragraph cut by a
+   page break comes out as two lines; we re-join a line that starts lowercase, or that follows
+   a long line with no closing punctuation ("...omni-" + "channel retailing is ...").
 2. Normalize each: Unicode NFKC, curly quotes and dashes to ASCII, collapse whitespace,
    strip. Case is KEPT (lowercasing would merge paragraphs that differ only in a defined term).
 3. Short lines (< SHORT_LINE_WORDS words, typically bold risk-factor headings) merge into
@@ -52,6 +54,50 @@ ASCII_MAP = str.maketrans(
 )
 WS = re.compile(r"\s+")
 SENTENCE_END = re.compile(r"(?<=[.!?;])[\"')\]]*\s+(?=[A-Z0-9\"'(\[•])")
+# Words that end with a period but don't end a sentence ("U.S. Environmental Protection Agency").
+ABBREVIATIONS = {
+    "inc",
+    "co",
+    "corp",
+    "ltd",
+    "llc",
+    "no",
+    "nos",
+    "vs",
+    "etc",
+    "e.g",
+    "i.e",
+    "mr",
+    "mrs",
+    "ms",
+    "dr",
+    "st",
+    "jr",
+    "sr",
+    "approx",
+    "dept",
+    "est",
+    "fig",
+    "jan",
+    "feb",
+    "mar",
+    "apr",
+    "jun",
+    "jul",
+    "aug",
+    "sep",
+    "sept",
+    "oct",
+    "nov",
+    "dec",
+    "u.s",
+    "u.k",
+    "s.a",
+    "n.a",
+    "p.m",
+    "a.m",
+}
+INITIALS = re.compile(r"(?:[A-Za-z]\.)*[A-Za-z]$")  # "U.S", "N.A", single initials like "J"
 
 
 def normalize(text: str) -> str:
@@ -65,6 +111,20 @@ def chunk_id(normalized: str) -> str:
 
 def n_words(text: str) -> int:
     return len(text.split())
+
+
+def join_continuations(paragraphs: list[str], min_words: int = config.SHORT_LINE_WORDS) -> list[str]:
+    """Re-join paragraphs split by page breaks."""
+    out: list[str] = []
+    for p in paragraphs:
+        if out:
+            prev = out[-1]
+            continues = p[:1].islower() or (prev[-1:].isalpha() or prev[-1:] in ",-") and n_words(prev) >= min_words
+            if continues:
+                out[-1] = prev + p if prev.endswith("-") and p[:1].islower() else prev + " " + p
+                continue
+        out.append(p)
+    return out
 
 
 def merge_short(paragraphs: list[str], min_words: int = config.SHORT_LINE_WORDS) -> list[str]:
@@ -84,12 +144,31 @@ def merge_short(paragraphs: list[str], min_words: int = config.SHORT_LINE_WORDS)
     return out
 
 
+def split_sentences(paragraph: str) -> list[str]:
+    """Split at sentence ends, but not after abbreviations or initials ("U.S.", "Inc.", "No.")."""
+    parts: list[str] = []
+    start = 0
+    for m in SENTENCE_END.finditer(paragraph):
+        before = paragraph[start : m.start()]
+        last_word = before.rsplit(" ", 1)[-1].rstrip(".\"')]").lower()
+        if before.endswith(".") and (last_word in ABBREVIATIONS or INITIALS.fullmatch(last_word)):
+            continue
+        parts.append(paragraph[start : m.start()].strip())
+        start = m.end()
+    parts.append(paragraph[start:].strip())
+    return [p for p in parts if p]
+
+
 def split_long(paragraph: str, cap: int = config.CHUNK_WORD_CAP) -> list[str]:
     """Split a paragraph over `cap` words at sentence boundaries; hard-split any giant sentence."""
     if n_words(paragraph) <= cap:
         return [paragraph]
     sentences: list[str] = []
-    for s in SENTENCE_END.split(paragraph):
+    units: list[str] = []
+    for s in split_sentences(paragraph):
+        # A giant sentence (long lists) is split at semicolons before falling back to a word cut.
+        units.extend(re.split(r"(?<=;) ", s) if n_words(s) > cap else [s])
+    for s in units:
         words = s.split()
         while len(words) > cap:
             sentences.append(" ".join(words[:cap]))
@@ -116,7 +195,7 @@ def chunk_text(section_text: str) -> list[str]:
     paras = [normalize(line) for line in section_text.split("\n")]
     paras = [p for p in paras if p]
     out: list[str] = []
-    for p in merge_short(paras):
+    for p in merge_short(join_continuations(paras)):
         out.extend(split_long(p))
     return out
 

@@ -1,7 +1,16 @@
 """Chunking: normalization, content-hash ids, short-line merge, word cap, idempotency."""
 
 from fd import config, db
-from fd.chunk import chunk, chunk_id, chunk_text, merge_short, normalize, split_long
+from fd.chunk import (
+    chunk,
+    chunk_id,
+    chunk_text,
+    join_continuations,
+    merge_short,
+    normalize,
+    split_long,
+    split_sentences,
+)
 
 BODY = "Our business depends on suppliers delivering goods on time and at agreed costs across many markets " * 3
 
@@ -62,3 +71,32 @@ def test_chunk_stage_idempotent(con):
     assert db.table_rows(con, "chunks") == first
     assert {r[1] for r in first} == {"1A"}  # quarantined section not chunked
     assert [r[2] for r in first] == list(range(len(first)))  # para_idx contiguous
+
+
+def test_no_split_after_abbreviations():
+    text = (
+        "We discuss matters with the U.S. Environmental Protection Agency. Walmart Inc. operates stores. "
+        "See Note No. 9 for details. J. Smith signed it."
+    )
+    assert split_sentences(text) == [
+        "We discuss matters with the U.S. Environmental Protection Agency.",
+        "Walmart Inc. operates stores.",
+        "See Note No. 9 for details.",
+        "J. Smith signed it.",
+    ]
+
+
+def test_page_break_continuations_rejoined():
+    long_start = "Our business depends on many things including the ability to grow omni-"
+    assert join_continuations([long_start, "channel retailing in every market."]) == [
+        "Our business depends on many things including the ability to grow omni-channel retailing in every market."
+    ]
+    cut = " ".join(["word"] * 30) + " and the"
+    assert join_continuations([cut, "Environmental Protection Agency said so."]) == [
+        cut + " Environmental Protection Agency said so."
+    ]
+    # a short heading without a period is NOT a continuation target (merge_short handles it)
+    assert join_continuations(["Strategic Risks", "Our strategy is described here."]) == [
+        "Strategic Risks",
+        "Our strategy is described here.",
+    ]
