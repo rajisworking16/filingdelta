@@ -5,11 +5,16 @@ This repo was built with AI coding tools (Claude Code and Codex) and is being le
 ## Tools used
 | Tool | Used for |
 |---|---|
-| Claude Code | [fill in] |
-| Codex | [fill in] |
+| Claude Code | Built Steps 0 to 9 in one supervised run on 2026-12-14 from docs/BUILD_GUIDE.md: code, tests, fixtures, draft eval questions, CI. Log in docs/BUILD_LOG.md |
+| Codex | Not used in the 2026-12-14 build run |
 
 ## Where AI helped
-- [date] [module]: [what it produced]
+- 2026-12-14 fd/http.py, discover.py, fetch.py: polite SEC client (User-Agent guard, capacity-1 token bucket, backoff), discovery incl. `filings.files` pages, gzip raw cache with atomic writes
+- 2026-12-14 fd/fiscal.py: fiscal quarter from period end + fiscal year end, checked against real 10-Q cover pages for seven companies
+- 2026-12-14 fd/parse/: HTML to text (layout vs data tables, footers), Item boundary finder (TOC trap, 10-Q Parts), quarantine; trimmed real WMT fixtures
+- 2026-12-14 fd/chunk.py, embed.py, diff.py, report.py: content-hash chunks, embedding cache, one-to-one diff, "what changed" report
+- 2026-12-14 fd/retrieve.py, answer.py, citations/: rule-based query planning, cited answers, deterministic validity and support checks
+- 2026-12-14 fd/evals/, CI: eval run, gate, replay fixtures, 50 UNVERIFIED draft questions in evals/drafts.yaml
 
 ## Where AI was wrong, and how it was caught
 | Date | Module | What was wrong | How it was caught (test / eval / review) | Fix |
