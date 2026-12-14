@@ -14,7 +14,7 @@ This repo was built with AI coding tools (Claude Code and Codex) and is being le
 ## Where AI was wrong, and how it was caught
 | Date | Module | What was wrong | How it was caught (test / eval / review) | Fix |
 |---|---|---|---|---|
-| | | | | |
+| 2026-12-14 | docs/BUILD_GUIDE.md Step 1 (SEC rate limiter spec) | Specified a token bucket with capacity 8 refilling at 8/s, which lets about 16 requests through in the first second and breaks the 8 req/s cap. The first corrected version repeated the mistake. | Review | Capacity 1, 125 ms spacing; Step 1 test asserts 40 calls take at least 4.875 s and no 1-second window holds more than 8 calls, on a fake clock |
 
 ## Human-verified data
 - Golden questions verified by me against the filing text: [count] of [count] drafted

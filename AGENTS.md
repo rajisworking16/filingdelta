@@ -29,7 +29,7 @@ The owner (Pranav) will learn this codebase module by module after it's built. *
    - Pipeline and eval numbers appear in docs only after a script in this repo produced them. Use `[TBD]` until then.
    - Report the held-out split separately from the tuning split.
 7. **Golden set integrity.** `evals/golden.yaml` items carry `verified_by` and `verified_date`. The gate only counts items where both are set. You may draft questions into `evals/drafts.yaml`, but never mark anything verified.
-8. **Log AI mistakes honestly.** When a test or run catches a mistake you (the AI) made, add a row to `AI_WORKFLOW.md`.
+8. **Log AI mistakes honestly.** When a test, a run, or review catches a mistake you (the AI) made, add a row to `AI_WORKFLOW.md`.
 9. **Data files.** Raw filings and the DuckDB file are gitignored (`data/`). Small trimmed fixture filings for tests go in `tests/fixtures/`. They're public SEC documents, so committing them is fine.
 10. **Embedding input size.** Plan chunk sizes against nomic-embed-text's 2048-token context and call the embed API with `truncate: false`, so an over-long chunk errors instead of being silently cut.
 

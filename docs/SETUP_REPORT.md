@@ -39,3 +39,6 @@ DLTR 0000935703 DOLLAR TREE, INC.
 7. Push to GitHub after every build step (2026-12-13)
 8. Generation model tag: qwen2.5:7b (2026-12-14)
 9. Embed chunk cap: plan against nomic-embed-text's 2048-token context; truncate: false (2026-12-14)
+10. Submissions JSON cached at most once a day; filing documents never re-fetched (2026-12-14)
+11. SEC limiter: token bucket capacity 1 at 8 req/s, 125 ms spacing (2026-12-14)
+12. Fiscal quarters from reportDate + fiscalYearEnd, never calendar month (2026-12-14)
