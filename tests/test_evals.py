@@ -1,7 +1,6 @@
 """Eval harness: verified-only rule, split rule, gate behaviour, aggregation, stale items, label-pairs."""
 
 import json
-import shutil
 from pathlib import Path
 
 import pytest
@@ -20,7 +19,13 @@ REPO = Path(__file__).resolve().parent.parent
 def evals_dir(tmp_path):
     d = tmp_path / "evals"
     (d / "results").mkdir(parents=True)
-    shutil.copy(REPO / "evals" / "thresholds.yaml", d / "thresholds.yaml")
+    # Same metric names as the committed file, every bound reset to null: tests set their own bounds.
+    th = yaml.safe_load((REPO / "evals" / "thresholds.yaml").read_text())
+    for rule in th["metrics"].values():
+        for key in ("min", "max"):
+            if key in rule:
+                rule[key] = None
+    (d / "thresholds.yaml").write_text(yaml.safe_dump(th))
     (d / "golden.yaml").write_text("[]\n")
     (d / "holdout.yaml").write_text("[]\n")
     return d

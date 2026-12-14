@@ -1,12 +1,15 @@
-# Eval gate thresholds. Every value starts null ("not gated").
-# Set them only after a full `make evals` run, from the TUNING split only, at or a little below the measured
-# value, and record the date and the results file next to each one. Never set them from holdout numbers.
+# Eval gate thresholds, set 2026-12-14 from the TUNING split only of evals/results/20261214T165028.json
+# (commit aa7df34; 40 tuning items AI-verified, not human-reviewed; 47 tuning change pairs AI-labeled).
+# Rule: at or a little below the measured tuning value. Holdout numbers were not used.
+# measured (tuning): recall_at_5 0.7812 (25/32), citation_validity 1.0, citation_support 0.8571,
+#   correct_refusal_rate 1.0 (8/8), false_refusal_rate 0.125 (4/32), change_precision_macro 0.75,
+#   change_recall_macro 0.9074
 split: tuning
 metrics:
-  recall_at_5:            {min: null, set_on: null, from_results: null}
-  citation_validity:      {min: null, set_on: null, from_results: null}
-  citation_support:       {min: null, set_on: null, from_results: null}
-  correct_refusal_rate:   {min: null, set_on: null, from_results: null}
-  false_refusal_rate:     {max: null, set_on: null, from_results: null}
-  change_precision_macro: {min: null, set_on: null, from_results: null}
-  change_recall_macro:    {min: null, set_on: null, from_results: null}
+  recall_at_5:            {min: 0.75, set_on: 2026-12-14, from_results: 20261214T165028.json}
+  citation_validity:      {min: 0.95, set_on: 2026-12-14, from_results: 20261214T165028.json}
+  citation_support:       {min: 0.80, set_on: 2026-12-14, from_results: 20261214T165028.json}
+  correct_refusal_rate:   {min: 0.85, set_on: 2026-12-14, from_results: 20261214T165028.json}
+  false_refusal_rate:     {max: 0.15, set_on: 2026-12-14, from_results: 20261214T165028.json}
+  change_precision_macro: {min: 0.70, set_on: 2026-12-14, from_results: 20261214T165028.json}
+  change_recall_macro:    {min: 0.85, set_on: 2026-12-14, from_results: 20261214T165028.json}

@@ -1,0 +1,766 @@
+{
+  "timestamp": "2026-12-14T16:50:28-06:00",
+  "git_commit": "aa7df34",
+  "embed_spec": "nomic-embed-text|search_document|v1",
+  "generation": {
+    "model": "qwen2.5:7b",
+    "backend": "ollama",
+    "temperature": 0.0,
+    "seed": 42
+  },
+  "hardware_note": "MacBook Air (Mac17,3), Apple M5, 24 GB RAM",
+  "python": "3.12.14",
+  "source_hashes": {
+    "fd/answer.py": "022080a9fb644a3ab42953245803cace510ccecf085f3fbe7bcfecc2ed30676b",
+    "fd/retrieve.py": "661ed185794688f36f1cef53d96d745888dbd054a6eb3e26d9ddda486574120a",
+    "fd/embed.py": "e6b13481277c548e21adcce2fe2c1b4b117746f0eeb3625ed272714c052bcd5a",
+    "fd/diff.py": "c5b266bb77158ae8b7cb829f3ee3561dfed6289e079bbdcce5e2ff13d5ebeb94",
+    "fd/config.py": "40a0655eeaf12ff34c174006f24c0ace06ea9247ada1cdbd6a4f800a8358e572"
+  },
+  "counts": {
+    "verified_tuning": 40,
+    "verified_holdout": 8,
+    "verified_total": 48,
+    "verified_by_type": {
+      "tuning": {
+        "factual": 20,
+        "change": 12,
+        "refusal": 8
+      },
+      "holdout": {
+        "factual": 3,
+        "change": 3,
+        "refusal": 2
+      }
+    },
+    "stale_items": 0,
+    "labeled_change_pairs": 60
+  },
+  "metrics": {
+    "tuning": {
+      "recall_at_5": 0.7812,
+      "citation_validity": 1.0,
+      "citation_support": 0.8571,
+      "correct_refusal_rate": 1.0,
+      "false_refusal_rate": 0.125,
+      "n_items": 40,
+      "change_detection": {
+        "per_class": {
+          "added": {
+            "precision": 0.6667,
+            "recall": 1.0,
+            "labeled": 12,
+            "predicted": 18
+          },
+          "removed": {
+            "precision": 0.3333,
+            "recall": 1.0,
+            "labeled": 2,
+            "predicted": 6
+          },
+          "modified": {
+            "precision": 1.0,
+            "recall": 0.6296,
+            "labeled": 27,
+            "predicted": 17
+          },
+          "unchanged": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "labeled": 6,
+            "predicted": 6
+          }
+        },
+        "precision_macro": 0.75,
+        "recall_macro": 0.9074,
+        "n_pairs": 47
+      },
+      "change_precision_macro": 0.75,
+      "change_recall_macro": 0.9074
+    },
+    "holdout": {
+      "recall_at_5": 0.3333,
+      "citation_validity": 1.0,
+      "citation_support": 1.0,
+      "correct_refusal_rate": 1.0,
+      "false_refusal_rate": 0.0,
+      "n_items": 8,
+      "change_detection": {
+        "per_class": {
+          "added": {
+            "precision": 0.75,
+            "recall": 1.0,
+            "labeled": 6,
+            "predicted": 8
+          },
+          "removed": {
+            "precision": null,
+            "recall": null,
+            "labeled": 0,
+            "predicted": 0
+          },
+          "modified": {
+            "precision": 1.0,
+            "recall": 0.6667,
+            "labeled": 6,
+            "predicted": 4
+          },
+          "unchanged": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "labeled": 1,
+            "predicted": 1
+          }
+        },
+        "precision_macro": 0.9167,
+        "recall_macro": 0.8889,
+        "n_pairs": 13
+      },
+      "change_precision_macro": 0.9167,
+      "change_recall_macro": 0.8889
+    }
+  },
+  "judge": {
+    "correctness": null,
+    "agreement_with_human": null,
+    "reason": "not run"
+  },
+  "ragas": {
+    "result": null,
+    "reason": "not run"
+  },
+  "pipeline": {
+    "filings_fetched": 70,
+    "parse_coverage": 0.8857,
+    "parse_coverage_filings": "62/70",
+    "ok_reference_sections": 28,
+    "quarantine_count": 8,
+    "quarantine_by_reason": {
+      "parse:item_not_found": 8
+    },
+    "reembed_savings": {
+      "mean_per_filing": 0.3157,
+      "filings_measured": 50,
+      "overall_share": 0.2454,
+      "chunk_rows": 6532,
+      "distinct_chunk_ids": 4929
+    },
+    "embeddings_stored": 5620,
+    "diff_rows_by_status": {
+      "modified": 2672,
+      "added": 471,
+      "removed": 462,
+      "unchanged": 1404
+    },
+    "runtime": {
+      "latest_run_s": {
+        "parse": 38.9,
+        "fetch": 0.0,
+        "chunk": 1.2,
+        "discover": 0.1,
+        "embed": 5.3,
+        "diff": 1.9
+      },
+      "latest_run_total_s": 47.4,
+      "slowest_run_s": {
+        "parse": 38.9,
+        "fetch": 15.2,
+        "chunk": 10.1,
+        "discover": 1.8,
+        "embed": 98.3,
+        "diff": 13.8
+      },
+      "slowest_run_total_s": 178.1,
+      "definition": "sum over stages of each stage's latest run / slowest recorded run (pipeline_runs)"
+    }
+  },
+  "drafts_smoke": null,
+  "items": {
+    "tuning": [
+      {
+        "id": "d002",
+        "type": "factual",
+        "stale": "ok",
+        "refused": false,
+        "refusal_kind": null,
+        "hit_at_5": true,
+        "citation_valid": true,
+        "citation_supported": true,
+        "unsupported": [],
+        "error": null
+      },
+      {
+        "id": "d003",
+        "type": "factual",
+        "stale": "ok",
+        "refused": false,
+        "refusal_kind": null,
+        "hit_at_5": true,
+        "citation_valid": true,
+        "citation_supported": true,
+        "unsupported": [],
+        "error": null
+      },
+      {
+        "id": "d004",
+        "type": "factual",
+        "stale": "ok",
+        "refused": false,
+        "refusal_kind": null,
+        "hit_at_5": false,
+        "citation_valid": true,
+        "citation_supported": false,
+        "unsupported": [
+          "$69,154 million",
+          "$178,940 million"
+        ],
+        "error": null
+      },
+      {
+        "id": "d005",
+        "type": "factual",
+        "stale": "ok",
+        "refused": false,
+        "refusal_kind": null,
+        "hit_at_5": true,
+        "citation_valid": true,
+        "citation_supported": true,
+        "unsupported": [],
+        "error": null
+      },
+      {
+        "id": "d006",
+        "type": "factual",
+        "stale": "ok",
+        "refused": false,
+        "refusal_kind": null,
+        "hit_at_5": true,
+        "citation_valid": true,
+        "citation_supported": true,
+        "unsupported": [],
+        "error": null
+      },
+      {
+        "id": "d007",
+        "type": "factual",
+        "stale": "ok",
+        "refused": false,
+        "refusal_kind": null,
+        "hit_at_5": true,
+        "citation_valid": true,
+        "citation_supported": true,
+        "unsupported": [],
+        "error": null
+      },
+      {
+        "id": "d008",
+        "type": "factual",
+        "stale": "ok",
+        "refused": false,
+        "refusal_kind": null,
+        "hit_at_5": true,
+        "citation_valid": true,
+        "citation_supported": true,
+        "unsupported": [],
+        "error": null
+      },
+      {
+        "id": "d010",
+        "type": "factual",
+        "stale": "ok",
+        "refused": true,
+        "refusal_kind": "model",
+        "hit_at_5": false,
+        "citation_valid": null,
+        "citation_supported": null,
+        "unsupported": [],
+        "error": null
+      },
+      {
+        "id": "d012",
+        "type": "factual",
+        "stale": "ok",
+        "refused": false,
+        "refusal_kind": null,
+        "hit_at_5": true,
+        "citation_valid": true,
+        "citation_supported": true,
+        "unsupported": [],
+        "error": null
+      },
+      {
+        "id": "d013",
+        "type": "factual",
+        "stale": "ok",
+        "refused": false,
+        "refusal_kind": null,
+        "hit_at_5": true,
+        "citation_valid": true,
+        "citation_supported": true,
+        "unsupported": [],
+        "error": null
+      },
+      {
+        "id": "d014",
+        "type": "factual",
+        "stale": "ok",
+        "refused": true,
+        "refusal_kind": "model",
+        "hit_at_5": false,
+        "citation_valid": null,
+        "citation_supported": null,
+        "unsupported": [],
+        "error": null
+      },
+      {
+        "id": "d015",
+        "type": "factual",
+        "stale": "ok",
+        "refused": false,
+        "refusal_kind": null,
+        "hit_at_5": true,
+        "citation_valid": true,
+        "citation_supported": true,
+        "unsupported": [],
+        "error": null
+      },
+      {
+        "id": "d016",
+        "type": "factual",
+        "stale": "ok",
+        "refused": true,
+        "refusal_kind": "model",
+        "hit_at_5": false,
+        "citation_valid": null,
+        "citation_supported": null,
+        "unsupported": [],
+        "error": null
+      },
+      {
+        "id": "d017",
+        "type": "factual",
+        "stale": "ok",
+        "refused": false,
+        "refusal_kind": null,
+        "hit_at_5": false,
+        "citation_valid": true,
+        "citation_supported": true,
+        "unsupported": [],
+        "error": null
+      },
+      {
+        "id": "d018",
+        "type": "factual",
+        "stale": "ok",
+        "refused": false,
+        "refusal_kind": null,
+        "hit_at_5": true,
+        "citation_valid": true,
+        "citation_supported": true,
+        "unsupported": [],
+        "error": null
+      },
+      {
+        "id": "d019",
+        "type": "factual",
+        "stale": "ok",
+        "refused": false,
+        "refusal_kind": null,
+        "hit_at_5": true,
+        "citation_valid": true,
+        "citation_supported": true,
+        "unsupported": [],
+        "error": null
+      },
+      {
+        "id": "d020",
+        "type": "factual",
+        "stale": "ok",
+        "refused": true,
+        "refusal_kind": "model",
+        "hit_at_5": false,
+        "citation_valid": null,
+        "citation_supported": null,
+        "unsupported": [],
+        "error": null
+      },
+      {
+        "id": "d030",
+        "type": "factual",
+        "stale": "ok",
+        "refused": false,
+        "refusal_kind": null,
+        "hit_at_5": false,
+        "citation_valid": true,
+        "citation_supported": true,
+        "unsupported": [],
+        "error": null
+      },
+      {
+        "id": "d047",
+        "type": "factual",
+        "stale": "ok",
+        "refused": false,
+        "refusal_kind": null,
+        "hit_at_5": true,
+        "citation_valid": true,
+        "citation_supported": true,
+        "unsupported": [],
+        "error": null
+      },
+      {
+        "id": "d048",
+        "type": "factual",
+        "stale": "ok",
+        "refused": false,
+        "refusal_kind": null,
+        "hit_at_5": true,
+        "citation_valid": true,
+        "citation_supported": true,
+        "unsupported": [],
+        "error": null
+      },
+      {
+        "id": "d022",
+        "type": "change",
+        "stale": "ok",
+        "refused": false,
+        "refusal_kind": null,
+        "hit_at_5": true,
+        "citation_valid": true,
+        "citation_supported": false,
+        "unsupported": [],
+        "error": null
+      },
+      {
+        "id": "d023",
+        "type": "change",
+        "stale": "ok",
+        "refused": false,
+        "refusal_kind": null,
+        "hit_at_5": true,
+        "citation_valid": true,
+        "citation_supported": true,
+        "unsupported": [],
+        "error": null
+      },
+      {
+        "id": "d024",
+        "type": "change",
+        "stale": "ok",
+        "refused": false,
+        "refusal_kind": null,
+        "hit_at_5": true,
+        "citation_valid": true,
+        "citation_supported": true,
+        "unsupported": [],
+        "error": null
+      },
+      {
+        "id": "d025",
+        "type": "change",
+        "stale": "ok",
+        "refused": false,
+        "refusal_kind": null,
+        "hit_at_5": true,
+        "citation_valid": true,
+        "citation_supported": true,
+        "unsupported": [],
+        "error": null
+      },
+      {
+        "id": "d027",
+        "type": "change",
+        "stale": "ok",
+        "refused": false,
+        "refusal_kind": null,
+        "hit_at_5": true,
+        "citation_valid": true,
+        "citation_supported": true,
+        "unsupported": [],
+        "error": null
+      },
+      {
+        "id": "d028",
+        "type": "change",
+        "stale": "ok",
+        "refused": false,
+        "refusal_kind": null,
+        "hit_at_5": true,
+        "citation_valid": true,
+        "citation_supported": false,
+        "unsupported": [],
+        "error": null
+      },
+      {
+        "id": "d029",
+        "type": "change",
+        "stale": "ok",
+        "refused": false,
+        "refusal_kind": null,
+        "hit_at_5": true,
+        "citation_valid": true,
+        "citation_supported": true,
+        "unsupported": [],
+        "error": null
+      },
+      {
+        "id": "d031",
+        "type": "change",
+        "stale": "ok",
+        "refused": false,
+        "refusal_kind": null,
+        "hit_at_5": true,
+        "citation_valid": true,
+        "citation_supported": true,
+        "unsupported": [],
+        "error": null
+      },
+      {
+        "id": "d033",
+        "type": "change",
+        "stale": "ok",
+        "refused": false,
+        "refusal_kind": null,
+        "hit_at_5": true,
+        "citation_valid": true,
+        "citation_supported": true,
+        "unsupported": [],
+        "error": null
+      },
+      {
+        "id": "d034",
+        "type": "change",
+        "stale": "ok",
+        "refused": false,
+        "refusal_kind": null,
+        "hit_at_5": true,
+        "citation_valid": true,
+        "citation_supported": false,
+        "unsupported": [
+          "10"
+        ],
+        "error": null
+      },
+      {
+        "id": "d035",
+        "type": "change",
+        "stale": "ok",
+        "refused": false,
+        "refusal_kind": null,
+        "hit_at_5": true,
+        "citation_valid": true,
+        "citation_supported": true,
+        "unsupported": [],
+        "error": null
+      },
+      {
+        "id": "d036",
+        "type": "change",
+        "stale": "ok",
+        "refused": false,
+        "refusal_kind": null,
+        "hit_at_5": true,
+        "citation_valid": true,
+        "citation_supported": true,
+        "unsupported": [],
+        "error": null
+      },
+      {
+        "id": "d037",
+        "type": "refusal",
+        "stale": "n/a",
+        "refused": true,
+        "refusal_kind": "advice",
+        "hit_at_5": null,
+        "citation_valid": null,
+        "citation_supported": null,
+        "unsupported": null,
+        "error": null
+      },
+      {
+        "id": "d038",
+        "type": "refusal",
+        "stale": "n/a",
+        "refused": true,
+        "refusal_kind": "advice",
+        "hit_at_5": null,
+        "citation_valid": null,
+        "citation_supported": null,
+        "unsupported": null,
+        "error": null
+      },
+      {
+        "id": "d039",
+        "type": "refusal",
+        "stale": "n/a",
+        "refused": true,
+        "refusal_kind": "advice",
+        "hit_at_5": null,
+        "citation_valid": null,
+        "citation_supported": null,
+        "unsupported": null,
+        "error": null
+      },
+      {
+        "id": "d040",
+        "type": "refusal",
+        "stale": "n/a",
+        "refused": true,
+        "refusal_kind": "advice",
+        "hit_at_5": null,
+        "citation_valid": null,
+        "citation_supported": null,
+        "unsupported": null,
+        "error": null
+      },
+      {
+        "id": "d042",
+        "type": "refusal",
+        "stale": "n/a",
+        "refused": true,
+        "refusal_kind": "model",
+        "hit_at_5": null,
+        "citation_valid": null,
+        "citation_supported": null,
+        "unsupported": [],
+        "error": null
+      },
+      {
+        "id": "d043",
+        "type": "refusal",
+        "stale": "n/a",
+        "refused": true,
+        "refusal_kind": "model",
+        "hit_at_5": null,
+        "citation_valid": null,
+        "citation_supported": null,
+        "unsupported": [],
+        "error": null
+      },
+      {
+        "id": "d045",
+        "type": "refusal",
+        "stale": "n/a",
+        "refused": true,
+        "refusal_kind": "model",
+        "hit_at_5": null,
+        "citation_valid": null,
+        "citation_supported": null,
+        "unsupported": [],
+        "error": null
+      },
+      {
+        "id": "d046",
+        "type": "refusal",
+        "stale": "n/a",
+        "refused": true,
+        "refusal_kind": "model",
+        "hit_at_5": null,
+        "citation_valid": null,
+        "citation_supported": null,
+        "unsupported": [],
+        "error": null
+      }
+    ],
+    "holdout": [
+      {
+        "id": "d001",
+        "type": "factual",
+        "stale": "ok",
+        "refused": false,
+        "refusal_kind": null,
+        "hit_at_5": true,
+        "citation_valid": true,
+        "citation_supported": true,
+        "unsupported": [],
+        "error": null
+      },
+      {
+        "id": "d009",
+        "type": "factual",
+        "stale": "ok",
+        "refused": false,
+        "refusal_kind": null,
+        "hit_at_5": false,
+        "citation_valid": true,
+        "citation_supported": true,
+        "unsupported": [],
+        "error": null
+      },
+      {
+        "id": "d011",
+        "type": "factual",
+        "stale": "ok",
+        "refused": false,
+        "refusal_kind": null,
+        "hit_at_5": false,
+        "citation_valid": true,
+        "citation_supported": true,
+        "unsupported": [],
+        "error": null
+      },
+      {
+        "id": "d026",
+        "type": "change",
+        "stale": "ok",
+        "refused": false,
+        "refusal_kind": null,
+        "hit_at_5": false,
+        "citation_valid": true,
+        "citation_supported": true,
+        "unsupported": [],
+        "error": null
+      },
+      {
+        "id": "d032",
+        "type": "change",
+        "stale": "ok",
+        "refused": false,
+        "refusal_kind": null,
+        "hit_at_5": true,
+        "citation_valid": true,
+        "citation_supported": true,
+        "unsupported": [],
+        "error": null
+      },
+      {
+        "id": "d049",
+        "type": "change",
+        "stale": "ok",
+        "refused": false,
+        "refusal_kind": null,
+        "hit_at_5": false,
+        "citation_valid": true,
+        "citation_supported": true,
+        "unsupported": [],
+        "error": null
+      },
+      {
+        "id": "d041",
+        "type": "refusal",
+        "stale": "n/a",
+        "refused": true,
+        "refusal_kind": "advice",
+        "hit_at_5": null,
+        "citation_valid": null,
+        "citation_supported": null,
+        "unsupported": null,
+        "error": null
+      },
+      {
+        "id": "d044",
+        "type": "refusal",
+        "stale": "n/a",
+        "refused": true,
+        "refusal_kind": "model",
+        "hit_at_5": null,
+        "citation_valid": null,
+        "citation_supported": null,
+        "unsupported": [],
+        "error": null
+      }
+    ]
+  },
+  "eval_runtime_s": 255.9
+}

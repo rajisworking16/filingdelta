@@ -8,7 +8,7 @@ tuning and holdout separately:
 - correct-refusal rate: refused among should-refuse items; false-refusal rate: refused among
   answerable items.
 - change detection precision and recall per class, from labeled pairs (change_labels.yaml).
-- judge correctness and judge-vs-human agreement: null until 20 answers are human-labeled.
+- judge correctness and judge-vs-human agreement: null. No LLM judge is built in v1 (recorded as "not built").
 - Ragas: optional, never gating; not run in v1.
 Pipeline metrics (fd/metrics.py) are included too.
 
@@ -272,7 +272,11 @@ def run_evals(
             "labeled_change_pairs": len(labels),
         },
         "metrics": metrics_out,
-        "judge": {"correctness": None, "agreement_with_human": None, "reason": "not run"},
+        "judge": {
+            "correctness": None,
+            "agreement_with_human": None,
+            "reason": "not built: v1 has no LLM judge, so judge-vs-human agreement is not measured",
+        },
         "ragas": {"result": None, "reason": "not run"},
         "pipeline": pipe,
         "drafts_smoke": drafts_smoke,
