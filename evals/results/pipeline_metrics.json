@@ -8,39 +8,43 @@
     "parse:item_not_found": 8
   },
   "reembed_savings": {
-    "mean_per_filing": 0.3289,
+    "mean_per_filing": 0.3157,
     "filings_measured": 50,
-    "overall_share": 0.2559,
-    "chunk_rows": 6791,
-    "distinct_chunk_ids": 5053
+    "overall_share": 0.2454,
+    "chunk_rows": 6532,
+    "distinct_chunk_ids": 4929,
+    "reused_share_by_section": {
+      "mdna": 0.2748,
+      "risk_factors": 0.4401
+    }
   },
-  "embeddings_stored": 5339,
+  "embeddings_stored": 5620,
   "diff_rows_by_status": {
-    "modified": 2565,
-    "unchanged": 1538,
-    "added": 623,
-    "removed": 602
+    "modified": 2672,
+    "unchanged": 1404,
+    "added": 471,
+    "removed": 462
   },
   "runtime": {
     "latest_run_s": {
-      "parse": 38.9,
-      "chunk": 10.1,
+      "parse": 10.1,
+      "fetch": 0.0,
+      "chunk": 1.2,
+      "diff": 1.9,
       "discover": 0.1,
-      "embed": 15.1,
-      "diff": 13.8,
-      "fetch": 0.0
+      "embed": 0.0
     },
-    "latest_run_total_s": 78.0,
+    "latest_run_total_s": 13.3,
     "slowest_run_s": {
       "parse": 38.9,
+      "fetch": 15.2,
       "chunk": 10.1,
-      "discover": 1.8,
-      "embed": 98.3,
       "diff": 13.8,
-      "fetch": 15.2
+      "discover": 1.8,
+      "embed": 98.3
     },
     "slowest_run_total_s": 178.1,
     "definition": "sum over stages of each stage's latest run / slowest recorded run (pipeline_runs)"
   },
-  "git_commit": "6cbded5"
+  "git_commit": "092f926-dirty"
 }

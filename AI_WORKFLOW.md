@@ -7,6 +7,7 @@ This repo was built with AI coding tools (Claude Code and Codex) and is being le
 |---|---|
 | Claude Code | Built Steps 0 to 9 in one supervised run on 2026-12-14 from docs/BUILD_GUIDE.md: code, tests, fixtures, draft eval questions, CI. Log in docs/BUILD_LOG.md |
 | Codex | Not used in the 2026-12-14 build run |
+| Claude Code (finishing run) | 2026-12-14, at Pranav's request: chunking review and `chunking-v1` freeze, golden-set verification, change labeling, threshold tuning, eval runs, README numbers, docs/RESULTS.md |
 
 ## Where AI helped
 - 2026-12-14 fd/http.py, discover.py, fetch.py: polite SEC client (User-Agent guard, capacity-1 token bucket, backoff), discovery incl. `filings.files` pages, gzip raw cache with atomic writes
@@ -15,6 +16,7 @@ This repo was built with AI coding tools (Claude Code and Codex) and is being le
 - 2026-12-14 fd/chunk.py, embed.py, diff.py, report.py: content-hash chunks, embedding cache, one-to-one diff, "what changed" report
 - 2026-12-14 fd/retrieve.py, answer.py, citations/: rule-based query planning, cited answers, deterministic validity and support checks
 - 2026-12-14 fd/evals/, CI: eval run, gate, replay fixtures, 50 UNVERIFIED draft questions in evals/drafts.yaml
+- 2026-12-14 (finishing run) evaluation data: verified 48 golden items and labeled 60 change pairs. This is the step the build guide reserved for a human; Pranav delegated it to Claude because learning it now would interrupt other study. See "Human-verified data" below
 
 ## Where AI was wrong, and how it was caught
 | Date | Module | What was wrong | How it was caught (test / eval / review) | Fix |
@@ -29,10 +31,14 @@ This repo was built with AI coding tools (Claude Code and Codex) and is being le
 | 2026-12-14 | fd/parse/html_to_text.py | Running page footers ("TARGET CORPORATION 2025 Form 10-K 14") were merged into the next paragraph's chunk | Review (reading draft candidate paragraphs) | Drop short lines naming Form 10-K/10-Q and ending in a page number; test added; done before the chunking freeze |
 | 2026-12-14 | fd/chunk.py | Short-heading merge only handled headings under 25 words, so WMT/HD/LOW risk headings of 25 to 60 words became heading-only chunks with their evidence in the next chunk. Logged as "flagged for review" in Step 3 but not fixed before golden drafts were written against those chunk ids | Review (pre-freeze chunking review, docs/CHUNKING_REVIEW.md) | Long one-sentence risk headings in Item 1A / II-1A merge into the following paragraph; tests added; re-chunked before `chunking-v1` |
 | 2026-12-14 | build process (finishing run) | Commit cf1983d (golden set) was pushed while `make test` failed: `test_committed_eval_files_have_no_verified_items` still encoded the old "AI never verifies" rule. Same root cause as the Step 7 row: `make test | tail` without `pipefail`, so the commit ran anyway | Review (read the test output right after the push) | Replaced the guard with a test that every golden item names its verifier, AI-verified items say "not human-reviewed", and each item sits in the file its split rule assigns; later commits run with `set -o pipefail` |
+| 2026-12-14 | evals/drafts.yaml (AI-drafted questions) | Three of 18 drafted "what did X add" questions had a false premise: the "new" text was already in the prior filing (WMT AI-integration risk d021, BBY personal-information sharing d050, HD aging store base d030) | Verification (searched the previous filing's own text for each change item's phrase) | d021 and d050 rejected; d030 kept as a factual question; `scripts/verify_golden.py` now asserts every change item's phrase is absent from the previous filing |
+| 2026-12-14 | scripts/tune_threshold.py (first version) | Wrote the threshold sweep to `evals/results/threshold_sweep_tuning.json`, where `fd gate` would have picked it as the "newest results" file (sorted by name) and failed or read the wrong file | Review (read `newest_results` before committing) | Sweeps go to `evals/results/sweeps/`; the gate only reads timestamp-named run files; test added |
+| 2026-12-14 | tests/test_evals.py (from Step 8) | The gate tests copied the committed `evals/thresholds.yaml` and assumed every bound was null, so setting real thresholds broke two tests | Test (make test after setting thresholds) | The fixture now resets every bound to null itself |
 
 ## Human-verified data
-- Golden questions verified by me against the filing text: [count] of [count] drafted
-- Change-detection pairs labeled by me: [count]
+- Golden questions verified by me (Pranav) against the filing text: 0.
+- Change-detection pairs labeled by me: 0.
+- AI-verified instead, at my request on 2026-12-14: 48 golden items (from 50 drafts: 2 rejected, 1 converted) and 60 change pairs, all marked `verified_by` / `labeled_by: claude (AI, not human-reviewed)`. How they were checked: README "Evals" and docs/RESULTS.md. Every eval number in this repo rests on these AI judgements until a person reviews them.
 
 ## What I rebuilt by hand
 | Module | Date rebuilt | Can narrate? |
@@ -45,4 +51,6 @@ This repo was built with AI coding tools (Claude Code and Codex) and is being le
 | Evals + CI gate | | |
 
 ## What I'd still not trust without review
-- [fill in honestly]
+- The golden set and change labels: AI-verified, not human-reviewed (see above).
+- The change labels for paragraphs that were split or merged between filings: one-to-one matching can't represent them, and the label rules for those cases are judgement calls (each has a written reason).
+- [Pranav to add after the rebuilds]

@@ -15,3 +15,8 @@ One line per finished step. No metric values here.
 | step 8 | 2026-12-14 15:14 | 79607a1 | 146 passed (incl. 8 replay) + 1 ollama test, ruff clean | 50 unverified drafts; 8 recorded for replay (drafts_smoke only); fd evals results with 0 verified -> metrics null; fd gate INACTIVE, fails on stale hash; show-chunk + label-pairs added |
 | step 9 | 2026-12-14 15:16 | d7b8e2c | 146 passed + 1 ollama test, ruff clean | README with [TBD] for every number; fd metrics -> evals/results/pipeline_metrics.json (not reviewed, not in README); AI_WORKFLOW tools + where AI helped |
 | step 10 | 2026-12-14 15:19 | 25a0ef0 | 149 passed + 1 ollama test, ruff clean; web tsc+vite build ok | FastAPI wrappers (ask/filings/report) smoke-tested live; React+TS two-tab UI with disclaimer on both tabs; CI web job |
+| part 3: chunking freeze | 2026-12-14 16:20 | chunking-v1 | 151 passed, ruff clean | long risk headings merge into body; 20-chunk spot check (docs/CHUNKING_REVIEW.md) |
+| part 3: golden set | 2026-12-14 16:35 | 09e3928 | 151 passed, ruff clean | 48 AI-verified items (40 tuning / 8 holdout), 2 rejected; verified_by says AI, not human-reviewed |
+| part 3: change labels + threshold | 2026-12-14 16:48 | aa7df34 | 152 passed, ruff clean | 60 AI-labeled pairs; MODIFIED_THRESHOLD 0.85 from tuning sweep |
+| part 3: evals + gate | 2026-12-14 16:55 | 092f926 | 152 passed, ruff clean | two identical eval runs; thresholds from tuning; gate ACTIVE, PASS on tuning |
+| part 3: README, RESULTS | 2026-12-14 17:05 | (this commit) | 152 passed, ruff clean | measured numbers only; docs/RESULTS.md with handoff block |

@@ -7,7 +7,8 @@ Definitions (kept identical in the README):
 - Re-embed savings: for each filing after a company's first filing of that form, the share of
   its chunks whose chunk_id already appeared in an earlier filing (by filed_date) of the same
   company. Reported as the mean across those filings, plus the overall share
-  1 - distinct chunk_ids / total chunk rows.
+  1 - distinct chunk_ids / total chunk rows, and the reused share of paragraph rows split into
+  Risk Factors (1A, II-1A) and MD&A.
 - Quarantine count: rows in `quarantine`, also by reason.
 """
 
@@ -50,6 +51,16 @@ def reembed_savings(con: duckdb.DuckDBPyConnection) -> dict:
               FROM c JOIN firsts USING (ticker, form) WHERE c.filed_date > firsts.first_date)
             SELECT accession, avg(reused::INT) FROM seen GROUP BY accession"""
     ).fetchall()
+    by_section = con.execute(
+        """WITH c AS (
+              SELECT f.ticker, f.form, f.filed_date, ch.item, ch.chunk_id
+              FROM chunks ch JOIN filings f USING (accession)),
+            firsts AS (SELECT ticker, form, min(filed_date) AS first_date FROM c GROUP BY ticker, form)
+            SELECT CASE WHEN c.item IN ('1A', 'II-1A') THEN 'risk_factors' ELSE 'mdna' END,
+                   avg((EXISTS (SELECT 1 FROM c AS e WHERE e.ticker = c.ticker AND e.filed_date < c.filed_date
+                                AND e.chunk_id = c.chunk_id))::INT)
+            FROM c JOIN firsts USING (ticker, form) WHERE c.filed_date > firsts.first_date GROUP BY 1"""
+    ).fetchall()
     total, distinct = con.execute("SELECT count(*), count(DISTINCT chunk_id) FROM chunks").fetchone()
     mean = sum(v for _, v in per_filing) / len(per_filing) if per_filing else None
     return {
@@ -58,6 +69,7 @@ def reembed_savings(con: duckdb.DuckDBPyConnection) -> dict:
         "overall_share": round(1 - distinct / total, 4) if total else None,
         "chunk_rows": total,
         "distinct_chunk_ids": distinct,
+        "reused_share_by_section": {k: round(v, 4) for k, v in sorted(by_section)},
     }
 
 
