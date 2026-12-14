@@ -151,9 +151,8 @@ def ask(
         v = r.validity or {}
         s = r.support or {}
         typer.echo(f"\ncitation validity: {'PASS' if v.get('valid') else 'FAIL ' + str(v.get('invalid'))}")
-        typer.echo(
-            f"citation support:  {'PASS' if s.get('supported') else 'FAIL ' + str(s.get('unsupported') or s.get('reason'))}"
-        )
+        sup = "PASS" if s.get("supported") else "FAIL " + str(s.get("unsupported") or s.get("reason"))
+        typer.echo(f"citation support:  {sup}")
     typer.echo("plan: " + "; ".join(r.plan_log))
     typer.echo("\nNot investment advice. Research and portfolio project built on public SEC filings.")
 
