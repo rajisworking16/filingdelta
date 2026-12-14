@@ -24,18 +24,20 @@ COMPANIES: dict[str, int] = {
     "DLTR": 935703,
 }
 
-# Name aliases used by rule-based ticker detection in questions (fd/retrieve.py).
+# Company-name aliases for rule-based ticker detection in questions (fd/retrieve.py).
+# Matched case-insensitively as whole words. Tickers themselves are matched only in
+# UPPERCASE (so "low", "cost" and "hd" in ordinary English don't trigger a filter).
 TICKER_ALIASES: dict[str, list[str]] = {
-    "WMT": ["walmart", "wmt", "wal-mart", "sam's club"],
-    "TGT": ["target", "tgt"],
-    "COST": ["costco", "cost"],
-    "KR": ["kroger", "kr"],
-    "HD": ["home depot", "hd"],
-    "LOW": ["lowe's", "lowes", "lowe’s", "low"],
-    "AMZN": ["amazon", "amzn", "aws"],
-    "BBY": ["best buy", "bby"],
-    "DG": ["dollar general", "dg"],
-    "DLTR": ["dollar tree", "dltr", "family dollar"],
+    "WMT": ["walmart", "wal-mart", "sam's club"],
+    "TGT": ["target corp", "target corporation", "target's", "target"],
+    "COST": ["costco"],
+    "KR": ["kroger"],
+    "HD": ["home depot"],
+    "LOW": ["lowe's", "lowes", "lowe\u2019s"],
+    "AMZN": ["amazon", "aws"],
+    "BBY": ["best buy"],
+    "DG": ["dollar general"],
+    "DLTR": ["dollar tree", "family dollar"],
 }
 
 # --- Forms and how many of each to keep per company ---

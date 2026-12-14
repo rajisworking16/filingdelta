@@ -123,9 +123,39 @@ def report(accession: str) -> None:
 
 
 @app.command()
-def ask(question: str) -> None:
-    """Answer a question from filings, with citations."""
-    _todo("ask")
+def ask(
+    question: str,
+    ticker: str | None = TickerOpt,
+    form: str | None = FormOpt,
+    k: int = typer.Option(5, "--k", help="Paragraphs to retrieve"),
+    as_json: bool = typer.Option(False, "--json", help="Print the full result as JSON"),
+) -> None:
+    """Answer a question from filings, with citations and checker results. Not investment advice."""
+    import json
+
+    from fd.answer import ask as run
+
+    r = run(_con(), question, k=k, ticker=ticker, form=form)
+    if as_json:
+        typer.echo(json.dumps(r.to_dict(), indent=2, default=str))
+        return
+    typer.echo(f"\n{r.answer}\n")
+    for c in r.citations:
+        typer.echo(
+            f"  [{c['label']}] {c['ticker']} {c['form']} {c['accession']} item {c['item']} "
+            f"para {c['para_idx']}  {c['url']}"
+        )
+    if r.refused:
+        typer.echo(f"\n(refused: {r.refusal_kind})")
+    else:
+        v = r.validity or {}
+        s = r.support or {}
+        typer.echo(f"\ncitation validity: {'PASS' if v.get('valid') else 'FAIL ' + str(v.get('invalid'))}")
+        typer.echo(
+            f"citation support:  {'PASS' if s.get('supported') else 'FAIL ' + str(s.get('unsupported') or s.get('reason'))}"
+        )
+    typer.echo("plan: " + "; ".join(r.plan_log))
+    typer.echo("\nNot investment advice. Research and portfolio project built on public SEC filings.")
 
 
 @app.command()
