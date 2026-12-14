@@ -63,7 +63,8 @@ REFERENCE_MAX_CHARS: int = 6000  # a short section may be ok_reference if it say
 # --- Chunking (frozen once golden items are verified; see docs/BUILD_GUIDE.md Step 3) ---
 CHUNK_WORD_CAP: int = 300  # ~400 tokens, far under nomic-embed-text's 2048-token context
 SHORT_LINE_WORDS: int = 25  # lines shorter than this merge into the next paragraph
-CHUNKING_VERSION: str = "v1"
+RISK_HEADING_MAX_WORDS: int = 60  # Risk Factors only: one-sentence risk headings up to this long also merge
+CHUNKING_VERSION: str = "v1"  # git tag chunking-v1 freezes these rules (docs/CHUNKING_REVIEW.md)
 
 # --- Models (local Ollama by default) ---
 OLLAMA_HOST: str = os.getenv("OLLAMA_HOST", "http://localhost:11434")

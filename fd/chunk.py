@@ -8,7 +8,11 @@ Steps per section:
    strip. Case is KEPT (lowercasing would merge paragraphs that differ only in a defined term).
 3. Short lines (< SHORT_LINE_WORDS words, typically bold risk-factor headings) merge into
    the following paragraph, so a heading travels with its body. Trailing short lines merge
-   into the previous paragraph.
+   into the previous paragraph. In Risk Factors items only, a LONG risk heading (one sentence
+   of up to RISK_HEADING_MAX_WORDS words, ending in a period, saying something "could/may ...
+   adversely affect ...") also merges into the following paragraph. WMT, HD and LOW write
+   headings of 25 to 60 words; without this rule they became heading-only chunks
+   (chunking review, docs/CHUNKING_REVIEW.md).
 4. Paragraphs over CHUNK_WORD_CAP words are split at sentence boundaries, so no chunk can
    exceed nomic-embed-text's 2048-token context (300 words is ~400 tokens).
 5. chunk_id = sha256(normalized text). Same text -> same id in every filing, which is how
@@ -127,12 +131,38 @@ def join_continuations(paragraphs: list[str], min_words: int = config.SHORT_LINE
     return out
 
 
-def merge_short(paragraphs: list[str], min_words: int = config.SHORT_LINE_WORDS) -> list[str]:
-    """Merge short lines into the next paragraph; trailing short lines into the previous one."""
+# A risk heading names a risk and its consequence in one sentence: "X could adversely affect Y."
+RISK_HEADING = re.compile(
+    r"\b(?:could|may|might|can|would)\b.*\b(?:adversely|negatively|materially|harm|affect|impact|disrupt|reduce|"
+    r"result|subject|loss|losses|damage)",
+    re.I,
+)
+RISK_ITEMS = {"1A", "II-1A"}
+
+
+def is_long_risk_heading(paragraph: str, max_words: int = config.RISK_HEADING_MAX_WORDS) -> bool:
+    """One sentence, ending in a period, short enough to be a heading, phrased like a risk."""
+    return (
+        n_words(paragraph) <= max_words
+        and paragraph.endswith(".")
+        and len(split_sentences(paragraph)) == 1
+        and bool(RISK_HEADING.search(paragraph))
+    )
+
+
+def merge_short(
+    paragraphs: list[str], min_words: int = config.SHORT_LINE_WORDS, risk_headings: bool = False
+) -> list[str]:
+    """Merge short lines (and, if risk_headings, long risk headings) into the next paragraph.
+
+    Trailing held lines merge into the previous paragraph.
+    """
     out: list[str] = []
     pending: list[str] = []
     for p in paragraphs:
         pending.append(p)
+        if risk_headings and is_long_risk_heading(p):
+            continue
         if n_words(p) >= min_words:
             out.append(" ".join(pending))
             pending = []
@@ -190,12 +220,12 @@ def split_long(paragraph: str, cap: int = config.CHUNK_WORD_CAP) -> list[str]:
     return pieces
 
 
-def chunk_text(section_text: str) -> list[str]:
-    """Section text -> list of normalized chunk texts, in order."""
+def chunk_text(section_text: str, item: str | None = None) -> list[str]:
+    """Section text -> list of normalized chunk texts, in order. `item` turns on risk-heading merging."""
     paras = [normalize(line) for line in section_text.split("\n")]
     paras = [p for p in paras if p]
     out: list[str] = []
-    for p in merge_short(join_continuations(paras)):
+    for p in merge_short(join_continuations(paras), risk_headings=item in RISK_ITEMS):
         out.extend(split_long(p))
     return out
 
@@ -213,7 +243,7 @@ def chunk(con: duckdb.DuckDBPyConnection, tickers: list[str], forms: list[str] |
         run.rows_in = len(rows)
         for accession, item, text in rows:
             con.execute("DELETE FROM chunks WHERE accession = ? AND item = ?", [accession, item])
-            pieces = chunk_text(text)
+            pieces = chunk_text(text, item)
             con.executemany(
                 "INSERT INTO chunks VALUES (?, ?, ?, ?, ?, ?)",
                 [[accession, item, i, chunk_id(t), t, n_words(t)] for i, t in enumerate(pieces)],

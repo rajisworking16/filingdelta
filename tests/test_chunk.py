@@ -100,3 +100,26 @@ def test_page_break_continuations_rejoined():
         "Strategic Risks",
         "Our strategy is described here.",
     ]
+
+
+# --- Long risk headings (chunking review before the chunking-v1 freeze) ---
+LONG_HEADING = (
+    "If the quality or safety of products offered for sale on our third-party marketplace fails to meet our "
+    "customers' expectations or regulatory standards, we could lose customers and incur losses."
+)
+
+
+def test_long_risk_heading_detected():
+    from fd.chunk import is_long_risk_heading
+
+    assert len(LONG_HEADING.split()) >= config.SHORT_LINE_WORDS
+    assert is_long_risk_heading(LONG_HEADING)
+    assert not is_long_risk_heading(BODY.strip())  # several sentences: body text, not a heading
+
+
+def test_long_risk_heading_merges_into_body_in_risk_items_only():
+    text = LONG_HEADING + "\n" + BODY.strip()
+    assert chunk_text(text, "1A")[0].startswith(LONG_HEADING + " ")
+    assert len(chunk_text(text, "1A")) == 1
+    assert chunk_text(text, "II-1A") == chunk_text(text, "1A")
+    assert chunk_text(text, "7")[0] == LONG_HEADING  # MD&A keeps one-sentence paragraphs as they are
