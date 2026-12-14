@@ -1,0 +1,125 @@
+{
+  "timestamp": "2026-12-14T15:13:11-06:00",
+  "git_commit": "319adf4",
+  "embed_spec": "nomic-embed-text|search_document|v1",
+  "generation": {
+    "model": "qwen2.5:7b",
+    "backend": "ollama",
+    "temperature": 0.0,
+    "seed": 42
+  },
+  "hardware_note": "MacBook Air (Mac17,3), Apple M5, 24 GB RAM",
+  "python": "3.12.14",
+  "source_hashes": {
+    "fd/answer.py": "022080a9fb644a3ab42953245803cace510ccecf085f3fbe7bcfecc2ed30676b",
+    "fd/retrieve.py": "661ed185794688f36f1cef53d96d745888dbd054a6eb3e26d9ddda486574120a",
+    "fd/embed.py": "e6b13481277c548e21adcce2fe2c1b4b117746f0eeb3625ed272714c052bcd5a",
+    "fd/diff.py": "7ef64ef48f7c1ae3f9c8cf1c5d71112dff777832730ce39c7f374ba8291b2740",
+    "fd/config.py": "4b434396171a74ea82cb56529159a5dc69c8e62ef3034515494f23822b345257"
+  },
+  "counts": {
+    "verified_tuning": 0,
+    "verified_holdout": 0,
+    "verified_total": 0,
+    "verified_by_type": {
+      "tuning": {},
+      "holdout": {}
+    },
+    "stale_items": 0,
+    "labeled_change_pairs": 0
+  },
+  "metrics": {
+    "tuning": {
+      "recall_at_5": null,
+      "citation_validity": null,
+      "citation_support": null,
+      "correct_refusal_rate": null,
+      "false_refusal_rate": null,
+      "reason": "0 verified items",
+      "change_detection": {
+        "per_class": null,
+        "precision_macro": null,
+        "recall_macro": null,
+        "reason": "0 labeled pairs"
+      },
+      "change_precision_macro": null,
+      "change_recall_macro": null
+    },
+    "holdout": {
+      "recall_at_5": null,
+      "citation_validity": null,
+      "citation_support": null,
+      "correct_refusal_rate": null,
+      "false_refusal_rate": null,
+      "reason": "0 verified items",
+      "change_detection": {
+        "per_class": null,
+        "precision_macro": null,
+        "recall_macro": null,
+        "reason": "0 labeled pairs"
+      },
+      "change_precision_macro": null,
+      "change_recall_macro": null
+    }
+  },
+  "judge": {
+    "correctness": null,
+    "agreement_with_human": null,
+    "reason": "not run"
+  },
+  "ragas": {
+    "result": null,
+    "reason": "not run"
+  },
+  "pipeline": {
+    "filings_fetched": 70,
+    "parse_coverage": 0.8857,
+    "parse_coverage_filings": "62/70",
+    "ok_reference_sections": 28,
+    "quarantine_count": 8,
+    "quarantine_by_reason": {
+      "parse:item_not_found": 8
+    },
+    "reembed_savings": {
+      "mean_per_filing": 0.3289,
+      "filings_measured": 50,
+      "overall_share": 0.2559,
+      "chunk_rows": 6791,
+      "distinct_chunk_ids": 5053
+    },
+    "embeddings_stored": 5339,
+    "diff_rows_by_status": {
+      "modified": 2565,
+      "added": 623,
+      "removed": 602,
+      "unchanged": 1538
+    },
+    "runtime": {
+      "latest_run_s": {
+        "parse": 38.9,
+        "fetch": 0.0,
+        "diff": 13.8,
+        "chunk": 10.1,
+        "discover": 0.1,
+        "embed": 15.1
+      },
+      "latest_run_total_s": 78.0,
+      "slowest_run_s": {
+        "parse": 38.9,
+        "fetch": 15.2,
+        "diff": 13.8,
+        "chunk": 10.1,
+        "discover": 1.8,
+        "embed": 98.3
+      },
+      "slowest_run_total_s": 178.1,
+      "definition": "sum over stages of each stage's latest run / slowest recorded run (pipeline_runs)"
+    }
+  },
+  "drafts_smoke": null,
+  "items": {
+    "tuning": [],
+    "holdout": []
+  },
+  "eval_runtime_s": 0.1
+}
