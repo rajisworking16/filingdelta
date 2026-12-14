@@ -44,7 +44,8 @@ MAX_PART_HEADING_CHARS = 60
 REFERENCE_PHRASES = re.compile(
     r"no material changes?|have not been any material changes|not materially changed|"
     r"there were no material|refer to .{0,80}annual report|discussed in .{0,80}annual report|"
-    r"set forth in .{0,80}annual report|described in .{0,80}annual report|in our (?:most recent )?annual report",
+    r"set forth in .{0,80}annual report|described in .{0,80}annual report|in our (?:most recent )?annual report|"
+    r"(?:discussed|described|disclosed|set forth|included) in .{0,120}form 10-k",
     re.I | re.S,
 )
 EXHIBIT_REFERENCE = re.compile(
@@ -139,8 +140,12 @@ def extract_item(lines: list[str], heads: list[Heading], target: str, form: str)
         if best is None or len(text) > len(best[1]):
             best = (h.line_no, text, tables)
     if best is None:
+        # No heading anywhere, table of contents included: the filer omitted the item.
         return SectionResult(
-            target, "quarantined", reason="item_not_found", detail=f"no heading for {form} item {target}"
+            target,
+            "quarantined",
+            reason="item_not_found",
+            detail=f"no heading for {form} item {target} in the body or the table of contents (item omitted by filer?)",
         )
     _, text, tables = best
     if not text.strip():

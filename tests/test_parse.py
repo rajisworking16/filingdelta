@@ -190,3 +190,13 @@ def test_parse_stage_idempotent_and_quarantines(con, tmp_path):
     assert q == [("A-BAD", "1A", "item_not_found"), ("A-BAD", "7", "item_not_found")]
     statuses = dict(con.execute("SELECT accession || ':' || item, parse_status FROM sections").fetchall())
     assert statuses == {"A-10K:1A": "ok", "A-10K:7": "ok", "A-10Q:I-2": "ok", "A-10Q:II-1A": "ok_reference"}
+
+
+def test_reference_to_form_10k_is_ok_reference():
+    body = (
+        "<p>PART II. OTHER INFORMATION</p><p>Item 1A. Risk Factors</p><p>In addition to the other information set forth"
+        " in this report, you should carefully consider the risk factors discussed in Part I, Item 1A, Risk Factors of"
+        " our Form 10-K for the fiscal year ended January 31, 2026.</p><p>Item 2. Unregistered Sales</p>"
+    )
+    lines = html_to_lines(_html("<p>PART I</p><p>Item 2. MD&amp;A</p>" + LONG + "<p>Item 3. Market Risk</p>" + body))
+    assert {x.item: x for x in extract_sections(lines, "10-Q")}["II-1A"].status == "ok_reference"

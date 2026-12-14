@@ -131,7 +131,9 @@ def ask(question: str) -> None:
 @app.command()
 def status() -> None:
     """Print pipeline counts from the database."""
-    _todo("status")
+    from fd.status import status_report
+
+    typer.echo(status_report(_con()))
 
 
 @app.command()
