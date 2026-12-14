@@ -12,6 +12,25 @@ app = typer.Typer(help="FilingDelta: SEC 10-K/10-Q change detection and cited Q&
                   no_args_is_help=True)
 
 TickerOpt = typer.Option(None, "--ticker", "-t", help="Limit to one ticker, e.g. WMT")
+FormOpt = typer.Option(None, "--form", "-f", help="Limit to one form: 10-K or 10-Q")
+
+
+def _tickers(ticker: str | None) -> list[str]:
+    from fd import config
+
+    if ticker is None:
+        return list(config.COMPANIES)
+    t = ticker.upper()
+    if t not in config.COMPANIES:
+        raise typer.BadParameter(f"unknown ticker {ticker}; configured: {', '.join(config.COMPANIES)}")
+    return [t]
+
+
+def _con():
+    from fd import config, db
+
+    config.require_data_dir()
+    return db.connect()
 
 
 def _todo(name: str) -> None:
@@ -22,13 +41,28 @@ def _todo(name: str) -> None:
 @app.command()
 def discover(ticker: str | None = TickerOpt) -> None:
     """Read SEC submissions JSON and record the latest 10-K/10-Q filings."""
-    _todo("discover")
+    from fd import http
+    from fd.discover import discover as run
+
+    con = _con()
+    client = http.SecClient()
+    for t, res in run(con, client, _tickers(ticker)).items():
+        typer.echo(f"{t}: selected={res['selected']} new={res['new']} "
+                   f"amendments_excluded={res['amendments']} pages_read={res['pages']}")
+    typer.echo(f"SEC requests made: {http.REQUEST_COUNT}")
 
 
 @app.command()
 def fetch(ticker: str | None = TickerOpt) -> None:
     """Download filing documents into the raw cache (never re-downloads)."""
-    _todo("fetch")
+    from fd import http
+    from fd.fetch import fetch as run
+
+    con = _con()
+    counts = run(con, http.SecClient(), _tickers(ticker))
+    typer.echo(f"downloaded={counts['downloaded']} already_cached={counts['already_cached']} "
+               f"quarantined={counts['quarantined']}")
+    typer.echo(f"SEC requests made: {http.REQUEST_COUNT}")
 
 
 @app.command()
