@@ -168,9 +168,20 @@ def test_label_pairs_never_labels_by_itself(con, tmp_path):
     assert path.read_text().startswith("# header")
 
 
-def test_committed_eval_files_have_no_verified_items():
-    for name in ("golden.yaml", "holdout.yaml"):
-        assert yaml.safe_load((REPO / "evals" / name).read_text()) in (None, [])
+def test_committed_golden_items_are_honest_and_in_the_right_split():
+    """Golden items: verifier named, AI verification labelled as such, file matches the fixed split rule.
+
+    On 2026-12-14 Pranav asked Claude to do the verification, so items carry
+    verified_by "claude (AI, not human-reviewed)". A human verifier writes their own name.
+    """
+    from fd.evals.golden import split_for
+
+    for name, split in (("golden.yaml", "tuning"), ("holdout.yaml", "holdout")):
+        for item in yaml.safe_load((REPO / "evals" / name).read_text()) or []:
+            assert item["verified_by"] and item["verified_date"], item["id"]
+            if "claude" in item["verified_by"].lower():
+                assert "AI" in item["verified_by"] and "not human-reviewed" in item["verified_by"], item["id"]
+            assert split_for(item["id"]) == split, f"{item['id']} is in the wrong file for the split rule"
     drafts = REPO / "evals" / "drafts.yaml"
     if drafts.exists():
         text = drafts.read_text()
