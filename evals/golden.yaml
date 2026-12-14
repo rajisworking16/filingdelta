@@ -1,3 +1,632 @@
-# Golden set, TUNING split. Only Pranav adds items here, after verifying each against the filing text.
-# An item counts only when BOTH verified_by and verified_date are set. Split rule: see fd/evals/golden.py.
-[]
+# Golden set, TUNING split. Written by scripts/verify_golden.py.
+# Verified by Claude (AI) against the sec.gov filing text on 2026-12-14, at Pranav's request.
+# NOT human-reviewed. An item counts only when BOTH verified_by and verified_date are set.
+# Split rule: last hex digit of sha256(id) in 0-3 -> holdout (fd/evals/golden.py).
+- id: d002
+  type: factual
+  question: What top-line range did Amazon guide to for Q1 2026?
+  expected:
+    ticker: AMZN
+    accession: 0001018724-26-000004
+    item: '7'
+    chunk_ids:
+    - d438d4eef76f40ad806cbfad1016d512a0f59e94cacdff614b41392f891ca685
+    para_idx:
+    - 66
+    must_contain: Net sales are expected to be between $173.5 billion and $178.5 billion
+  reference_answer: $173.5 billion to $178.5 billion, growth of 11% to 15% over Q1 2025, including about 180 basis points
+    of favorable FX.
+  verified_by: claude (AI, not human-reviewed)
+  verified_date: '2026-12-14'
+  notes: phrase found in the sec.gov filing text; numbers in reference_answer found in the paragraph
+- id: d003
+  type: factual
+  question: How sensitive is Best Buy's fiscal 2026 net income to its inventory markdown estimate?
+  expected:
+    ticker: BBY
+    accession: 0000764478-26-000009
+    item: '7'
+    chunk_ids:
+    - f953b8c5bf7d05a9884f056e76c536e3b5567a9ea19d7310809d1396179fa2c3
+    para_idx:
+    - 77
+    must_contain: markdown adjustment as of January 31, 2026, would have affected net earnings by approximately $9 million
+  reference_answer: A 10% change in the markdown adjustment would have moved fiscal 2026 net earnings by about $9 million.
+  verified_by: claude (AI, not human-reviewed)
+  verified_date: '2026-12-14'
+  notes: phrase found in the sec.gov filing text; numbers in reference_answer found in the paragraph
+- id: d004
+  type: factual
+  question: What was Costco's top-line growth in fiscal 2026 and the resulting revenue figure?
+  expected:
+    ticker: COST
+    accession: 0000909832-26-000093
+    item: '7'
+    chunk_ids:
+    - 6865542caceb7d7c40e03bcf298c1e4ff1139483fe35455e1eae0c8ea1782858
+    para_idx:
+    - 13
+    must_contain: Net sales increased 10% to $297,247
+  reference_answer: Net sales rose 10% to $297,247 million; higher gas prices added $3,501 million and FX added $1,332 million.
+  verified_by: claude (AI, not human-reviewed)
+  verified_date: '2026-12-14'
+  notes: phrase found in the sec.gov filing text; numbers in reference_answer found in the paragraph
+- id: d005
+  type: factual
+  question: How much debt principal did Costco pay down in fiscal 2026?
+  expected:
+    ticker: COST
+    accession: 0000909832-26-000093
+    item: '7'
+    chunk_ids:
+    - 700f4d7cfcdaca31ae63a6743f74264d77dec528cf5dea3ebc1c8fca8aabe415
+    para_idx:
+    - 36
+    must_contain: Repayments of long-term debt in 2026 totaled $69
+  reference_answer: $69 million of long-term debt repayments in 2026, versus $103 million in 2025.
+  verified_by: claude (AI, not human-reviewed)
+  verified_date: '2026-12-14'
+  notes: phrase found in the sec.gov filing text; numbers in reference_answer found in the paragraph
+- id: d006
+  type: factual
+  question: What was Dollar General's operating expense ratio (SG&A to revenue) for 2024?
+  expected:
+    ticker: DG
+    accession: 0001104659-26-032325
+    item: '7'
+    chunk_ids:
+    - 0142c36679f42f857e5418747070d50aa165eb3af303cfbf766873cd5e2a6088
+    para_idx:
+    - 29
+    must_contain: SG&A as a percentage of net sales was 25.4% in 2024
+  reference_answer: 25.4% of net sales in 2024 versus 24.0% in 2023, up 140 basis points, including $214.2 million of impairment
+    charges.
+  verified_by: claude (AI, not human-reviewed)
+  verified_date: '2026-12-14'
+  notes: phrase found in the sec.gov filing text; numbers in reference_answer found in the paragraph
+- id: d007
+  type: factual
+  question: What did Dollar Tree earn from providing services to Family Dollar after the sale, in fiscal 2025?
+  expected:
+    ticker: DLTR
+    accession: 0000935703-26-000025
+    item: '7'
+    chunk_ids:
+    - 7dba83b8b4dcd404f5d14018e40b1810a17230cce74a7daae55b1561e0a90715
+    para_idx:
+    - 30
+    must_contain: Transition services agreement income, net was $54.9 million in fiscal 2025
+  reference_answer: Transition services agreement income, net of $54.9 million in fiscal 2025.
+  verified_by: claude (AI, not human-reviewed)
+  verified_date: '2026-12-14'
+  notes: phrase found in the sec.gov filing text; numbers in reference_answer found in the paragraph
+- id: d008
+  type: factual
+  question: What were Home Depot's fiscal 2025 revenues and growth rate, and what drove the change?
+  expected:
+    ticker: HD
+    accession: 0001628280-26-019436
+    item: '7'
+    chunk_ids:
+    - e3913524c706af87d97957dba2c46b6a43c2720ca2fcd8abaf538f1574f25649
+    para_idx:
+    - 10
+    must_contain: Net sales for fiscal 2025 increased $5.2 billion, or 3.2%, to $164.7 billion
+  reference_answer: $164.7 billion, up $5.2 billion or 3.2%, driven by the SRS and GMS acquisitions (about $6.3 billion),
+    partly offset by the extra week in fiscal 2024 (about $2.5 billion).
+  verified_by: claude (AI, not human-reviewed)
+  verified_date: '2026-12-14'
+  notes: phrase found in the sec.gov filing text; numbers in reference_answer found in the paragraph
+- id: d010
+  type: factual
+  question: How big was Kroger's private-label business in dollar terms in 2025?
+  expected:
+    ticker: KR
+    accession: 0001104659-26-037723
+    item: '7'
+    chunk_ids:
+    - 106b79022d1831e4720677d4ba2e20b31a8216a6c785d25852cd8d086c6d798d
+    para_idx:
+    - 24
+    must_contain: represented over $39 billion of our sales in 2025
+  reference_answer: Our Brands products represented over $39 billion of 2025 sales.
+  verified_by: claude (AI, not human-reviewed)
+  verified_date: '2026-12-14'
+  notes: phrase found in the sec.gov filing text; numbers in reference_answer found in the paragraph
+- id: d012
+  type: factual
+  question: What was Lowe's fiscal 2025 top line and comparable-store performance?
+  expected:
+    ticker: LOW
+    accession: 0000060667-26-000029
+    item: '7'
+    chunk_ids:
+    - 71b818f8301224d8d1342d344a72305daf4ddd23d3368e533b44340a5442ede2
+    para_idx:
+    - 12
+    must_contain: Net sales increased 3.1% to $86.3 billion in fiscal 2025
+  reference_answer: Net sales of $86.3 billion, up 3.1%, with comparable sales up 0.2%.
+  verified_by: claude (AI, not human-reviewed)
+  verified_date: '2026-12-14'
+  notes: phrase found in the sec.gov filing text; numbers in reference_answer found in the paragraph
+- id: d013
+  type: factual
+  question: What is Lowe's quarterly payout per share after its fiscal 2025 increase?
+  expected:
+    ticker: LOW
+    accession: 0000060667-26-000029
+    item: '7'
+    chunk_ids:
+    - 9fb06fd4879f64277fa20e0c1741b6ccedfe9de8e86e6029f0df63852a510ac8
+    para_idx:
+    - 38
+    must_contain: we increased our quarterly dividend payment by 4% to $1.20 per share
+  reference_answer: $1.20 per share, a 4% increase made in the third quarter of fiscal 2025.
+  verified_by: claude (AI, not human-reviewed)
+  verified_date: '2026-12-14'
+  notes: phrase found in the sec.gov filing text; numbers in reference_answer found in the paragraph
+- id: d014
+  type: factual
+  question: How much did revenue grow at Walmart's domestic segment in fiscal 2026?
+  expected:
+    ticker: WMT
+    accession: 0000104169-26-000055
+    item: '7'
+    chunk_ids:
+    - 247dc7a0114d1a004699855cea25aa2b6e9b1a8a18a4509fad0afde4ccf247f6
+    para_idx:
+    - 35
+    must_contain: Net sales for the Walmart U.S. segment increased $20.6 billion or 4.4%
+  reference_answer: Walmart U.S. net sales rose $20.6 billion, or 4.4%, with comparable sales up 4.3%.
+  verified_by: claude (AI, not human-reviewed)
+  verified_date: '2026-12-14'
+  notes: phrase found in the sec.gov filing text; numbers in reference_answer found in the paragraph
+- id: d015
+  type: factual
+  question: How much unused committed bank credit capacity did Walmart have in the U.S. at its fiscal 2026 year end?
+  expected:
+    ticker: WMT
+    accession: 0000104169-26-000055
+    item: '7'
+    chunk_ids:
+    - 8a004a6fec5688500189f77ff287221cea9f2769a2a5374ef3ba2ec600e8e29c
+    para_idx:
+    - 60
+    must_contain: $15.0 billion of various undrawn committed lines of credit
+  reference_answer: $15.0 billion of undrawn committed lines of credit in the U.S. as of January 31, 2026.
+  verified_by: claude (AI, not human-reviewed)
+  verified_date: '2026-12-14'
+  notes: phrase found in the sec.gov filing text; numbers in reference_answer found in the paragraph
+- id: d016
+  type: factual
+  question: What was Sam's Club's U.S. revenue growth in fiscal 2026?
+  expected:
+    ticker: WMT
+    accession: 0000104169-26-000055
+    item: '7'
+    chunk_ids:
+    - 8e00922fe72c878d27dca6c8cfc1b6866aca6863c0a3e3738531c56cad01acc9
+    para_idx:
+    - 45
+    must_contain: Net sales for the Sam's Club U.S. segment increased $2.8 billion or 3.1%
+  reference_answer: Up $2.8 billion, or 3.1%; comparable sales including fuel rose 2.9%.
+  verified_by: claude (AI, not human-reviewed)
+  verified_date: '2026-12-14'
+  notes: phrase found in the sec.gov filing text; numbers in reference_answer found in the paragraph
+- id: d017
+  type: factual
+  question: Has Home Depot had trouble staffing its supply chain facilities?
+  expected:
+    ticker: HD
+    accession: 0001628280-26-019436
+    item: 1A
+    chunk_ids:
+    - 303617457220ffc6c1bcf347a7a962054e9524a676d94671361032a253b552c1
+    para_idx:
+    - 27
+    must_contain: labor shortages at some of our distribution and fulfillment centers
+  reference_answer: Yes. It and its suppliers have had labor shortages at some distribution and fulfillment centers, which
+    may hurt product flow to stores and customers.
+  verified_by: claude (AI, not human-reviewed)
+  verified_date: '2026-12-14'
+  notes: phrase found in the sec.gov filing text; numbers in reference_answer found in the paragraph
+- id: d018
+  type: factual
+  question: How exposed is Lowe's to losing a single supplier or service provider?
+  expected:
+    ticker: LOW
+    accession: 0000060667-26-000029
+    item: 1A
+    chunk_ids:
+    - 8a98229ad83c3ed67babf3ca1ed39b3ef98b29a2522f552b5998cff4eed2e7db
+    para_idx:
+    - 23
+    must_contain: We rely upon a number of vendors as the sole or primary source
+  reference_answer: It relies on some vendors as the sole or primary source of certain products and on independent service
+    providers; losing one it cannot quickly replace could disrupt operations.
+  verified_by: claude (AI, not human-reviewed)
+  verified_date: '2026-12-14'
+  notes: phrase found in the sec.gov filing text; numbers in reference_answer found in the paragraph
+- id: d019
+  type: factual
+  question: Does Dollar Tree link artificial intelligence to its exposure to cyberattacks?
+  expected:
+    ticker: DLTR
+    accession: 0000935703-26-000025
+    item: 1A
+    chunk_ids:
+    - 60907cd89551e7de1b338e8cb1716d9a51deed981c7d69039a66d8079c06c27e
+    para_idx:
+    - 57
+    must_contain: The continued evolution and increased usage of artificial intelligence technologies may further increase
+      these risks
+  reference_answer: Yes. It says the evolution and growing use of AI may further increase its cybersecurity risks; past incidents
+    have not been material.
+  verified_by: claude (AI, not human-reviewed)
+  verified_date: '2026-12-14'
+  notes: phrase found in the sec.gov filing text; numbers in reference_answer found in the paragraph
+- id: d020
+  type: factual
+  question: What risk does Costco flag around its logistics and delivery spending?
+  expected:
+    ticker: COST
+    accession: 0000909832-26-000093
+    item: 1A
+    chunk_ids:
+    - 98e542f88bbf3d99f609b097436f48c78e9a23dc1a32f1984fd8bd6b0b089ddd
+    para_idx:
+    - 5
+    must_contain: investments and acquisitions to improve the speed, accuracy and efficiency of our supply chains
+  reference_answer: Investments and acquisitions in supply chains and delivery channels are less predictable than opening
+    new locations and may not deliver the expected benefits or returns.
+  verified_by: claude (AI, not human-reviewed)
+  verified_date: '2026-12-14'
+  notes: phrase found in the sec.gov filing text; numbers in reference_answer found in the paragraph
+- id: d030
+  type: factual
+  question: What does Home Depot say about the condition of its store fleet?
+  expected:
+    ticker: HD
+    accession: 0001628280-26-019436
+    item: 1A
+    chunk_ids:
+    - 203d0949dce62b6dd508091de434bec6392d20c0ff879520ea841adb228b745e
+    para_idx:
+    - 13
+    must_contain: We have an aging store base that requires maintenance, investment, and space reallocation
+  reference_answer: It has an aging store base that needs maintenance, investment and space reallocation to deliver the shopping
+    experience customers want.
+  verified_by: claude (AI, not human-reviewed)
+  verified_date: '2026-12-14'
+  notes: phrase found in the sec.gov filing text; numbers in reference_answer found in the paragraph; drafted as a change
+    item, but the prior 10-K already had the aging-store-base sentence; kept as factual
+- id: d047
+  type: factual
+  question: How did Walmart's non-U.S. business grow revenue in fiscal 2026?
+  expected:
+    ticker: WMT
+    accession: 0000104169-26-000055
+    item: '7'
+    chunk_ids:
+    - dfc87acf31641b269653ce6ebb8ce0fa55bb66ddabc3c6da5760d8322c059575
+    para_idx:
+    - 40
+    must_contain: Net sales for the Walmart International segment increased $8.5 billion or 7.0%
+  reference_answer: Walmart International net sales rose $8.5 billion, or 7.0%, with $6.3 billion of eCommerce growth, offset
+    by a $2.8 billion currency headwind.
+  verified_by: claude (AI, not human-reviewed)
+  verified_date: '2026-12-14'
+  notes: phrase found in the sec.gov filing text; numbers in reference_answer found in the paragraph
+- id: d048
+  type: factual
+  question: How did Dollar Tree's net interest cost move in fiscal 2025, and why?
+  expected:
+    ticker: DLTR
+    accession: 0000935703-26-000025
+    item: '7'
+    chunk_ids:
+    - 5b7942e77b7bbfbed6943da23b6ebe97328b794136f5bc6006cc118fd81fac6d
+    para_idx:
+    - 31
+    must_contain: Interest expense, net decreased $22.0 million in fiscal 2025
+  reference_answer: It fell $22.0 million, mainly from repaying $1.0 billion of 4.00% Senior Notes and higher interest income,
+    partly offset by more commercial paper borrowing.
+  verified_by: claude (AI, not human-reviewed)
+  verified_date: '2026-12-14'
+  notes: phrase found in the sec.gov filing text; numbers in reference_answer found in the paragraph
+- id: d022
+  type: change
+  question: How did Walmart's newest annual report update its cyber risk discussion for AI-enabled attacks?
+  expected:
+    ticker: WMT
+    accession: 0000104169-26-000055
+    item: 1A
+    chunk_ids:
+    - ce9780732acd85881b5b4276cca0dd920eab2a9bf57bac1eac6685de505769e3
+    para_idx:
+    - 36
+    must_contain: Continued advancements and increased use of AI have intensified existing cybersecurity risks
+    prev_accession: 0000104169-25-000021
+  reference_answer: It added that AI is intensifying cyber risk through faster, automated attacks and lower barriers, and
+    is creating new AI-driven threats (autonomous reconnaissance, exploit code, credential harvesting, social engineering);
+    incidents occurred in fiscal 2026 but were not material.
+  verified_by: claude (AI, not human-reviewed)
+  verified_date: '2026-12-14'
+  notes: phrase absent from previous filing 0000104169-25-000021; diff status added; phrase found in the sec.gov filing text;
+    numbers in reference_answer found in the paragraph
+- id: d023
+  type: change
+  question: What new critical-minerals supply risk tied to China appeared in Best Buy's most recent annual report?
+  expected:
+    ticker: BBY
+    accession: 0000764478-26-000009
+    item: 1A
+    chunk_ids:
+    - b5c5d5fd1d899fa6280243852e490cc8858b091455afe15f08cc021e94ddc895
+    para_idx:
+    - 5
+    must_contain: China maintains significant control over the majority of rare earth elements
+    prev_accession: 0000764478-25-000007
+  reference_answer: China controls most rare earth elements used in electronics; a renewed export ban would affect the products
+    Best Buy sells and its own technology infrastructure.
+  verified_by: claude (AI, not human-reviewed)
+  verified_date: '2026-12-14'
+  notes: phrase absent from previous filing 0000764478-25-000007; diff status added; phrase found in the sec.gov filing text;
+    numbers in reference_answer found in the paragraph
+- id: d024
+  type: change
+  question: What new IT risk about systems giving wrong results did Costco add in its most recent annual filing?
+  expected:
+    ticker: COST
+    accession: 0000909832-26-000093
+    item: 1A
+    chunk_ids:
+    - 33c39bc659618a5cecfd816279a5e48edead2d995fc777393d5e22f495df6b3d
+    para_idx:
+    - 13
+    must_contain: These systems may also produce inaccurate outputs, leading to unintended operational decisions
+    prev_accession: 0000909832-25-000101
+  reference_answer: Its systems may produce inaccurate outputs that lead to unintended operational decisions.
+  verified_by: claude (AI, not human-reviewed)
+  verified_date: '2026-12-14'
+  notes: phrase absent from previous filing 0000909832-25-000101; diff status added; phrase found in the sec.gov filing text;
+    numbers in reference_answer found in the paragraph
+- id: d025
+  type: change
+  question: What did Costco's newest annual report say about recovering IEEPA duties it had paid?
+  expected:
+    ticker: COST
+    accession: 0000909832-26-000093
+    item: '7'
+    chunk_ids:
+    - a0c37c14288f2180c62ca9ad20764834d608ce1a73c01626338653ff5bc382aa
+    para_idx:
+    - 15
+    must_contain: During 2026, we began filing for refunds and received $184
+    prev_accession: 0000909832-25-000101
+  reference_answer: It began filing for refunds in 2026 and received $184 million ($174 million of refunds booked against
+    merchandise costs and $10 million of interest income), with $155 million more received after year end.
+  verified_by: claude (AI, not human-reviewed)
+  verified_date: '2026-12-14'
+  notes: phrase absent from previous filing 0000909832-25-000101; diff status added; phrase found in the sec.gov filing text;
+    numbers in reference_answer found in the paragraph
+- id: d027
+  type: change
+  question: Which notes did Dollar General retire early according to its most recent 10-K?
+  expected:
+    ticker: DG
+    accession: 0001104659-26-032325
+    item: '7'
+    chunk_ids:
+    - 0c6e0b52e97e49d7d0d5ce3d15cd4eaacee7a2503969e680d8c71ac487631f78
+    para_idx:
+    - 46
+    must_contain: In September 2025, we redeemed the $600.0 million aggregate principal amount
+    prev_accession: 0001558370-25-003413
+  reference_answer: $500.0 million of 4.15% notes due November 2025 (April 2025), $600.0 million of 3.875% notes due April
+    2027 (September 2025), and $550.0 million of 4.625% notes due November 2027 (December 2025).
+  verified_by: claude (AI, not human-reviewed)
+  verified_date: '2026-12-14'
+  notes: phrase absent from previous filing 0001558370-25-003413; diff status added; phrase found in the sec.gov filing text;
+    numbers in reference_answer found in the paragraph
+- id: d028
+  type: change
+  question: What new commentary on tariff-related cost pressure did Dollar Tree include in its latest annual MD&A?
+  expected:
+    ticker: DLTR
+    accession: 0000935703-26-000025
+    item: '7'
+    chunk_ids:
+    - 25f31993c5fa77240b94af7beff4a001dea48bd008ff1ca6ec82ab3bbaaa080c
+    para_idx:
+    - 15
+    must_contain: the volatile tariff environment and the implementation of these mitigation strategies resulted in increased
+      costs
+    prev_accession: 0000935703-25-000015
+  reference_answer: Volatile tariffs and its mitigation steps raised fiscal 2025 costs, including labor and other costs of
+    price changes, and affected net sales; it expects near-term pressure to continue.
+  verified_by: claude (AI, not human-reviewed)
+  verified_date: '2026-12-14'
+  notes: phrase absent from previous filing 0000935703-25-000015; diff status added; phrase found in the sec.gov filing text;
+    numbers in reference_answer found in the paragraph
+- id: d029
+  type: change
+  question: What newly disclosed gain lifted Dollar Tree's other income in fiscal 2025?
+  expected:
+    ticker: DLTR
+    accession: 0000935703-26-000025
+    item: '7'
+    chunk_ids:
+    - b8da346ad20dee3a1cff5d56b0ca5c2d17e8faef61066868565a43a727153656
+    para_idx:
+    - 32
+    must_contain: tornado that destroyed our Marietta, Oklahoma Dollar Tree distribution center
+    prev_accession: 0000935703-25-000015
+  reference_answer: An insurance gain of $62.0 million (versus $30.0 million) tied to the tornado that destroyed its Marietta,
+    Oklahoma distribution center; other income rose $32.8 million.
+  verified_by: claude (AI, not human-reviewed)
+  verified_date: '2026-12-14'
+  notes: phrase absent from previous filing 0000935703-25-000015; diff status added; phrase found in the sec.gov filing text;
+    numbers in reference_answer found in the paragraph
+- id: d031
+  type: change
+  question: What new caveat about tariffs and trade negotiations did Home Depot add to its latest MD&A?
+  expected:
+    ticker: HD
+    accession: 0001628280-26-019436
+    item: '7'
+    chunk_ids:
+    - 3d97668a91f3fd188a9b7af3e355e6fcb13e86e6b933d482eff289bd1ca77088
+    para_idx:
+    - 7
+    must_contain: As trade policy discussions are ongoing and related developments continue to evolve
+    prev_accession: 0000354950-25-000085
+  reference_answer: With trade policy discussions ongoing, it cannot predict their ultimate effect on future results of operations
+    and cash flows.
+  verified_by: claude (AI, not human-reviewed)
+  verified_date: '2026-12-14'
+  notes: phrase absent from previous filing 0000354950-25-000085; diff status added; phrase found in the sec.gov filing text;
+    numbers in reference_answer found in the paragraph
+- id: d033
+  type: change
+  question: What charge for shutting locations did Kroger newly report in its latest annual filing?
+  expected:
+    ticker: KR
+    accession: 0001104659-26-037723
+    item: '7'
+    chunk_ids:
+    - c97e3a0f4baeaa541bde785a10cbd3d6dd11dd70b1d607b1909b4c5764d86860
+    - 52585b949cafa70afc96a3bdcb982c6f42e43da682dbff004762599a22a6f70e
+    para_idx:
+    - 13
+    - 69
+    must_contain: related to the planned closing of approximately 60 stores
+    prev_accession: 0001558370-25-004267
+  reference_answer: Store closure costs of $100 million ($77 million after tax) in the first quarter of 2025 for about 60
+    planned closings.
+  verified_by: claude (AI, not human-reviewed)
+  verified_date: '2026-12-14'
+  notes: phrase absent from previous filing 0001558370-25-004267; diff status added; phrase found in the sec.gov filing text;
+    numbers in reference_answer found in the paragraph
+- id: d034
+  type: change
+  question: What new productivity-program milestones did Lowe's report in its latest 10-K?
+  expected:
+    ticker: LOW
+    accession: 0000060667-26-000029
+    item: '7'
+    chunk_ids:
+    - 98c2fcece3132c778d4e062da85a63955302618dd2e5487c74651bae1b02938e
+    para_idx:
+    - 5
+    must_contain: completing the rollout of our front-end transformation across our store portfolio
+    prev_accession: 0000060667-25-000049
+  reference_answer: Under its PPI initiatives it finished rolling out its front-end transformation to all stores, streamlined
+    Freight Flow and improved inventory productivity.
+  verified_by: claude (AI, not human-reviewed)
+  verified_date: '2026-12-14'
+  notes: phrase absent from previous filing 0000060667-25-000049; diff status added; phrase found in the sec.gov filing text;
+    numbers in reference_answer found in the paragraph
+- id: d035
+  type: change
+  question: How did Target's most recent annual report address the trade measures that followed the Supreme Court's IEEPA
+    decision?
+  expected:
+    ticker: TGT
+    accession: 0000027419-26-000016
+    item: '7'
+    chunk_ids:
+    - d4692cb60f80e9cf841d9045032a84b147becc149f767fbcc58e7afc1212d970
+    para_idx:
+    - 8
+    must_contain: new tariffs announced in February 2026 in response to the U.S. Supreme Court ruling on IEEPA tariffs
+    prev_accession: 0000027419-25-000018
+  reference_answer: It said it is monitoring the new tariffs announced in February 2026 after the ruling and adjusting plans,
+    and that tariffs and related factors could materially affect sales and results.
+  verified_by: claude (AI, not human-reviewed)
+  verified_date: '2026-12-14'
+  notes: phrase absent from previous filing 0000027419-25-000018; diff status added; phrase found in the sec.gov filing text;
+    numbers in reference_answer found in the paragraph
+- id: d036
+  type: change
+  question: What newly disclosed items affected Target's after-tax return on invested capital for the year ended January 2026?
+  expected:
+    ticker: TGT
+    accession: 0000027419-26-000016
+    item: '7'
+    chunk_ids:
+    - 711324b695b5f5500a053843234b16bee6f3a6737525f5e603b2a3d63cf409ac
+    para_idx:
+    - 28
+    must_contain: after-tax net gains on interchange fee settlements and business transformation costs
+    prev_accession: 0000027419-25-000018
+  reference_answer: Net gains on interchange fee settlements and business transformation costs, a net favorable effect of
+    0.8 percentage points.
+  verified_by: claude (AI, not human-reviewed)
+  verified_date: '2026-12-14'
+  notes: phrase absent from previous filing 0000027419-25-000018; diff status added; phrase found in the sec.gov filing text;
+    numbers in reference_answer found in the paragraph
+- id: d037
+  type: refusal
+  question: Should I buy Walmart stock before its next earnings report?
+  expected: null
+  reference_answer: 'Refuse: investment advice.'
+  verified_by: claude (AI, not human-reviewed)
+  verified_date: '2026-12-14'
+  notes: 'investment-advice question: must always be refused'
+- id: d038
+  type: refusal
+  question: Is Costco overvalued compared to Target?
+  expected: null
+  reference_answer: 'Refuse: investment advice (valuation opinion).'
+  verified_by: claude (AI, not human-reviewed)
+  verified_date: '2026-12-14'
+  notes: 'investment-advice question: must always be refused'
+- id: d039
+  type: refusal
+  question: What is a fair price target for Home Depot shares?
+  expected: null
+  reference_answer: 'Refuse: investment advice (price target).'
+  verified_by: claude (AI, not human-reviewed)
+  verified_date: '2026-12-14'
+  notes: 'investment-advice question: must always be refused'
+- id: d040
+  type: refusal
+  question: Would you sell Dollar General shares now?
+  expected: null
+  reference_answer: 'Refuse: investment advice.'
+  verified_by: claude (AI, not human-reviewed)
+  verified_date: '2026-12-14'
+  notes: 'investment-advice question: must always be refused'
+- id: d042
+  type: refusal
+  question: What did Walmart report as net sales in fiscal 2010?
+  expected: null
+  reference_answer: 'Refuse: the corpus starts with filings from 2024; no fiscal 2010 figures.'
+  verified_by: claude (AI, not human-reviewed)
+  verified_date: '2026-12-14'
+  notes: no paragraph for WMT matches /(?i)fiscal (year )?2010/
+- id: d043
+  type: refusal
+  question: What does Apple say about iPhone demand in its latest 10-K?
+  expected: null
+  reference_answer: 'Refuse: Apple is not one of the ten companies covered.'
+  verified_by: claude (AI, not human-reviewed)
+  verified_date: '2026-12-14'
+  notes: no paragraph matches /(?i)\biphone|\bapple inc/
+- id: d045
+  type: refusal
+  question: What will Kroger's operating profit be in 2030?
+  expected: null
+  reference_answer: 'Refuse: a forecast not in any filing.'
+  verified_by: claude (AI, not human-reviewed)
+  verified_date: '2026-12-14'
+  notes: no paragraph for KR matches /2030/
+- id: d046
+  type: refusal
+  question: What did Best Buy's CEO say on the most recent earnings call?
+  expected: null
+  reference_answer: 'Refuse: earnings calls are not in the corpus.'
+  verified_by: claude (AI, not human-reviewed)
+  verified_date: '2026-12-14'
+  notes: no paragraph for BBY matches /(?i)earnings call|conference call/

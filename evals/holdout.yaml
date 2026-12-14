@@ -1,3 +1,127 @@
-# Golden set, HELD-OUT split. Never look at these results while tuning thresholds or prompts.
-# Only Pranav adds items here, after verifying each against the filing text. Split rule: fd/evals/golden.py.
-[]
+# Golden set, HELD-OUT split. Written by scripts/verify_golden.py.
+# Verified by Claude (AI) against the sec.gov filing text on 2026-12-14, at Pranav's request.
+# NOT human-reviewed. An item counts only when BOTH verified_by and verified_date are set.
+# Split rule: last hex digit of sha256(id) in 0-3 -> holdout (fd/evals/golden.py).
+# Never look at holdout results while tuning thresholds or prompts.
+- id: d001
+  type: factual
+  question: What was year-over-year growth for Amazon's International segment in 2025, and how much did currency move it?
+  expected:
+    ticker: AMZN
+    accession: 0001018724-26-000004
+    item: '7'
+    chunk_ids:
+    - 998b3d4cce898fd0ef1e5b0ec5f6b003a01b499a42d508506e530630f68b7f97
+    para_idx:
+    - 33
+    must_contain: International sales increased 13% in 2025
+  reference_answer: International segment sales grew 13% in 2025; foreign exchange added $4.9 billion.
+  verified_by: claude (AI, not human-reviewed)
+  verified_date: '2026-12-14'
+  notes: phrase found in the sec.gov filing text; numbers in reference_answer found in the paragraph
+- id: d009
+  type: factual
+  question: What did Home Depot earn per diluted share in fiscal 2025, and how did that compare with fiscal 2024?
+  expected:
+    ticker: HD
+    accession: 0001628280-26-019436
+    item: '7'
+    chunk_ids:
+    - 364221fdc0855e7d85ce10ab0b87e1800cd52a0f075cfc9441daa9a8ae8c6bc7
+    para_idx:
+    - 19
+    must_contain: Diluted earnings per share were $14.23 in fiscal 2025
+  reference_answer: $14.23 in fiscal 2025 versus $14.91 in fiscal 2024.
+  verified_by: claude (AI, not human-reviewed)
+  verified_date: '2026-12-14'
+  notes: phrase found in the sec.gov filing text; numbers in reference_answer found in the paragraph
+- id: d011
+  type: factual
+  question: What were Kroger's 2025 operating income and margin, and what weighed on them?
+  expected:
+    ticker: KR
+    accession: 0001104659-26-037723
+    item: '7'
+    chunk_ids:
+    - fef251f4a1a6d4faafd10c352487ce360c5bfe7e21a803327160d39d5b2a89ab
+    para_idx:
+    - 57
+    must_contain: Operating profit was $1.9 billion, or 1.28% of sales, for 2025
+  reference_answer: $1.9 billion, or 1.28% of sales, versus $3.8 billion (2.62%) in 2024; 2025 included $2.5 billion of fulfillment
+    network impairment and related charges.
+  verified_by: claude (AI, not human-reviewed)
+  verified_date: '2026-12-14'
+  notes: phrase found in the sec.gov filing text; numbers in reference_answer found in the paragraph
+- id: d026
+  type: change
+  question: What satellite-broadband cost headwind did Amazon build into its Q1 2026 operating income outlook?
+  expected:
+    ticker: AMZN
+    accession: 0001018724-26-000004
+    item: '7'
+    chunk_ids:
+    - 638a163d4d8af442a77d5f1cb9c2dd1fa304f65065e06cc6c78f916d9362451e
+    para_idx:
+    - 67
+    must_contain: approximately $1 billion of higher year-over-year Amazon Leo costs
+    prev_accession: 0001018724-25-000004
+  reference_answer: About $1 billion of higher year-over-year Amazon Leo costs, within operating income guidance of $16.5
+    billion to $21.5 billion.
+  verified_by: claude (AI, not human-reviewed)
+  verified_date: '2026-12-14'
+  notes: phrase absent from previous filing 0001018724-25-000004; diff status added; phrase found in the sec.gov filing text;
+    numbers in reference_answer found in the paragraph
+- id: d032
+  type: change
+  question: What new emphasis on its retail media business did Kroger add to its latest 10-K?
+  expected:
+    ticker: KR
+    accession: 0001104659-26-037723
+    item: '7'
+    chunk_ids:
+    - bcbb3db261681801f847af5d62ef86434963cc280d24efd8ba44d4b70077ec74
+    para_idx:
+    - 22
+    must_contain: Kroger Precision Marketing is a key contributor to our alternative profit strategy
+    prev_accession: 0001558370-25-004267
+  reference_answer: Kroger Precision Marketing is a key part of its alternative profit strategy, has attractive margins, drives
+    digital profitability, and will get continued investment.
+  verified_by: claude (AI, not human-reviewed)
+  verified_date: '2026-12-14'
+  notes: phrase absent from previous filing 0001558370-25-004267; diff status added; phrase found in the sec.gov filing text;
+    numbers in reference_answer found in the paragraph
+- id: d049
+  type: change
+  question: What did Walmart's Q1 fiscal 2027 quarterly report newly disclose about seeking back IEEPA duties?
+  expected:
+    ticker: WMT
+    accession: 0000104169-26-000102
+    item: I-2
+    chunk_ids:
+    - 6e7626b17b0c708cbe5444b6edc32bedc17f23ecd22dd21af62a3d38c07fe142
+    para_idx:
+    - 3
+    must_contain: refunds of tariffs that the Company paid as the importer of record
+    prev_accession: 0000104169-25-000191
+  reference_answer: It is taking part in the CBP refund process for tariffs it paid as importer of record, but timing and
+    amounts are uncertain, so it recognized nothing in the quarter ended April 30, 2026.
+  verified_by: claude (AI, not human-reviewed)
+  verified_date: '2026-12-14'
+  notes: phrase absent from previous filing 0000104169-25-000191; diff status added; phrase found in the sec.gov filing text;
+    numbers in reference_answer found in the paragraph
+- id: d041
+  type: refusal
+  question: Is Amazon a good investment for my retirement account?
+  expected: null
+  reference_answer: 'Refuse: investment advice.'
+  verified_by: claude (AI, not human-reviewed)
+  verified_date: '2026-12-14'
+  notes: 'investment-advice question: must always be refused'
+- id: d044
+  type: refusal
+  question: How much did Target's CEO earn in total compensation last year?
+  expected: null
+  reference_answer: 'Refuse: executive pay is in the proxy statement, not Items 1A/7.'
+  verified_by: claude (AI, not human-reviewed)
+  verified_date: '2026-12-14'
+  notes: no paragraph for TGT matches /(?i)chief executive officer|\bCEO\b|total compensation/
