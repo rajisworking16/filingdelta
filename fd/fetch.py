@@ -28,8 +28,9 @@ def read_raw(path: Path | str) -> bytes:
     return gzip.decompress(Path(path).read_bytes())
 
 
-def fetch(con: duckdb.DuckDBPyConnection, client: SecClient | None, tickers: list[str],
-          raw_dir: Path = config.RAW_DIR) -> dict:
+def fetch(
+    con: duckdb.DuckDBPyConnection, client: SecClient | None, tickers: list[str], raw_dir: Path = config.RAW_DIR
+) -> dict:
     """Fetch every filing for these tickers that isn't cached yet. Returns counts."""
     counts = {"downloaded": 0, "already_cached": 0, "quarantined": 0}
     rows = con.execute(
@@ -44,8 +45,10 @@ def fetch(con: duckdb.DuckDBPyConnection, client: SecClient | None, tickers: lis
                 counts["already_cached"] += 1
                 if raw_path != str(path):  # DB was reset but the file is cached: no request
                     fetched_at = datetime.fromtimestamp(path.stat().st_mtime).replace(microsecond=0)
-                    con.execute("UPDATE filings SET raw_path = ?, fetched_at = ? WHERE accession = ?",
-                                [str(path), fetched_at, accession])
+                    con.execute(
+                        "UPDATE filings SET raw_path = ?, fetched_at = ? WHERE accession = ?",
+                        [str(path), fetched_at, accession],
+                    )
                 continue
             if client is None:
                 raise RuntimeError(f"{accession} not cached and no client given")
@@ -59,8 +62,10 @@ def fetch(con: duckdb.DuckDBPyConnection, client: SecClient | None, tickers: lis
                 raise
             atomic_write(path, gzip.compress(body, mtime=0))
             fetched_at = datetime.fromtimestamp(path.stat().st_mtime).replace(microsecond=0)
-            con.execute("UPDATE filings SET raw_path = ?, fetched_at = ? WHERE accession = ?",
-                        [str(path), fetched_at, accession])
+            con.execute(
+                "UPDATE filings SET raw_path = ?, fetched_at = ? WHERE accession = ?",
+                [str(path), fetched_at, accession],
+            )
             counts["downloaded"] += 1
         run.rows_out = counts["downloaded"]
         run.rows_quarantined = counts["quarantined"]

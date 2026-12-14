@@ -75,8 +75,13 @@ def load_user_agent() -> str:
 class TokenBucket:
     """Thread-safe token bucket. Capacity 1 means strict spacing of 1/rate seconds."""
 
-    def __init__(self, rate: float, capacity: float = 1.0,
-                 clock: Callable[[], float] = time.monotonic, sleep: Callable[[float], None] = time.sleep):
+    def __init__(
+        self,
+        rate: float,
+        capacity: float = 1.0,
+        clock: Callable[[], float] = time.monotonic,
+        sleep: Callable[[float], None] = time.sleep,
+    ):
         self.rate = rate
         self.capacity = capacity
         self.clock = clock
@@ -101,9 +106,16 @@ class TokenBucket:
 class SecClient:
     """Polite GET client for SEC hosts. Construct once and reuse."""
 
-    def __init__(self, user_agent: str | None = None, *, rate: float = config.MAX_RPS,
-                 max_tries: int = config.HTTP_MAX_TRIES, backoff_cap: float = config.HTTP_BACKOFF_CAP_S,
-                 clock: Callable[[], float] = time.monotonic, sleep: Callable[[float], None] = time.sleep):
+    def __init__(
+        self,
+        user_agent: str | None = None,
+        *,
+        rate: float = config.MAX_RPS,
+        max_tries: int = config.HTTP_MAX_TRIES,
+        backoff_cap: float = config.HTTP_BACKOFF_CAP_S,
+        clock: Callable[[], float] = time.monotonic,
+        sleep: Callable[[float], None] = time.sleep,
+    ):
         self.user_agent = load_user_agent() if user_agent is None else user_agent.strip()
         if not UA_PATTERN.match(self.user_agent):
             raise SecConfigError("User-Agent must look like 'Name email@example.com'")
@@ -123,7 +135,7 @@ class SecClient:
                 return min(self.backoff_cap, float(resp.headers["Retry-After"]))
             except ValueError:
                 pass
-        return min(self.backoff_cap, 2.0 ** attempt) + random.uniform(0, 0.5)
+        return min(self.backoff_cap, 2.0**attempt) + random.uniform(0, 0.5)
 
     def get(self, url: str) -> bytes:
         """GET a URL from an SEC host and return the (decompressed) body bytes."""

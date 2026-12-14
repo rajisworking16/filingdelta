@@ -44,6 +44,14 @@ def stage_run(con: duckdb.DuckDBPyConnection, stage: str) -> Iterator[StageRun]:
     finally:
         con.execute(
             "INSERT INTO pipeline_runs VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-            [run.run_id, stage, run.started_at, datetime.now(), run.rows_in, run.rows_out,
-             run.rows_quarantined, "; ".join(run.notes) or None],
+            [
+                run.run_id,
+                stage,
+                run.started_at,
+                datetime.now(),
+                run.rows_in,
+                run.rows_out,
+                run.rows_quarantined,
+                "; ".join(run.notes) or None,
+            ],
         )

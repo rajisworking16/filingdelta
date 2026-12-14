@@ -13,8 +13,9 @@ import duckdb
 NO_ITEM = "-"  # item value for filing-level failures (fetch)
 
 
-def add(con: duckdb.DuckDBPyConnection, accession: str, stage: str, item: str | None,
-        reason: str, detail: str = "") -> None:
+def add(
+    con: duckdb.DuckDBPyConnection, accession: str, stage: str, item: str | None, reason: str, detail: str = ""
+) -> None:
     """Record a failure. Keeps the first created_at if the same failure recurs."""
     con.execute(
         """INSERT INTO quarantine VALUES (?, ?, ?, ?, ?, ?)

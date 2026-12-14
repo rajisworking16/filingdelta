@@ -36,15 +36,19 @@ PAGE = [
     ("10-K", "0000104169-24-000056", "2024-03-15", "2024-01-31", "k24.htm"),
     ("10-K", "0000104169-23-000020", "2023-03-17", "2023-01-31", "k23.htm"),
 ]
-MAIN = {"name": "Walmart Inc.", "fiscalYearEnd": "0131",
-        "filings": {"recent": _block(RECENT), "files": [{"name": "CIK0000104169-submissions-001.json"}]}}
+MAIN = {
+    "name": "Walmart Inc.",
+    "fiscalYearEnd": "0131",
+    "filings": {"recent": _block(RECENT), "files": [{"name": "CIK0000104169-submissions-001.json"}]},
+}
 
 
 def _mock(router):
     router.get(f"https://data.sec.gov/submissions/CIK{CIK:010d}.json").respond(200, json=MAIN)
     router.get("https://data.sec.gov/submissions/CIK0000104169-submissions-001.json").respond(200, json=_block(PAGE))
     router.get(url__regex=r"https://www\.sec\.gov/Archives/edgar/data/104169/.*").mock(
-        side_effect=lambda req: httpx.Response(200, text=f"<html>{req.url.path}</html>"))
+        side_effect=lambda req: httpx.Response(200, text=f"<html>{req.url.path}</html>")
+    )
 
 
 def _run(con, raw):
@@ -85,8 +89,7 @@ def test_selection_amendments_pages_and_urls(tmp_path):
     assert "0000104169-24-000056" in accs  # came from filings.files page
     note = con.execute("SELECT note FROM pipeline_runs WHERE stage='discover'").fetchone()[0]
     assert "amendments_excluded=1" in note
-    url, fp = con.execute(
-        "SELECT url, fiscal_period FROM filings WHERE accession='0000104169-26-000102'").fetchone()
+    url, fp = con.execute("SELECT url, fiscal_period FROM filings WHERE accession='0000104169-26-000102'").fetchone()
     assert url == "https://www.sec.gov/Archives/edgar/data/104169/000010416926000102/q1.htm"
     assert fp == "FY2027 Q1"
 
@@ -106,7 +109,8 @@ def test_fetch_404_goes_to_quarantine(tmp_path):
     with respx.mock(assert_all_called=False) as router:
         router.get(f"https://data.sec.gov/submissions/CIK{CIK:010d}.json").respond(200, json=MAIN)
         router.get("https://data.sec.gov/submissions/CIK0000104169-submissions-001.json").respond(
-            200, json=_block(PAGE))
+            200, json=_block(PAGE)
+        )
         router.get(url__regex=r".*/q1\.htm").respond(404)
         router.get(url__regex=r"https://www\.sec\.gov/Archives/.*").respond(200, text="<html/>")
         counts = _run(con, tmp_path / "raw")

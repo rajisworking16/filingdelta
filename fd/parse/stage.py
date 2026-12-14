@@ -31,8 +31,10 @@ def parse_filing(con: duckdb.DuckDBPyConnection, accession: str, form: str, raw_
             quarantined += 1
             if not sec.text:
                 continue
-        con.execute("INSERT INTO sections VALUES (?, ?, ?, ?, ?, ?)",
-                    [accession, sec.item, sec.text, sec.char_count, sec.status, sec.tables_dropped])
+        con.execute(
+            "INSERT INTO sections VALUES (?, ?, ?, ?, ?, ?)",
+            [accession, sec.item, sec.text, sec.char_count, sec.status, sec.tables_dropped],
+        )
         written += 1
     return written, quarantined
 

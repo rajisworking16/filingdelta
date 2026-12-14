@@ -8,8 +8,9 @@ from __future__ import annotations
 
 import typer
 
-app = typer.Typer(help="FilingDelta: SEC 10-K/10-Q change detection and cited Q&A. Not investment advice.",
-                  no_args_is_help=True)
+app = typer.Typer(
+    help="FilingDelta: SEC 10-K/10-Q change detection and cited Q&A. Not investment advice.", no_args_is_help=True
+)
 
 TickerOpt = typer.Option(None, "--ticker", "-t", help="Limit to one ticker, e.g. WMT")
 FormOpt = typer.Option(None, "--form", "-f", help="Limit to one form: 10-K or 10-Q")
@@ -47,8 +48,10 @@ def discover(ticker: str | None = TickerOpt) -> None:
     con = _con()
     client = http.SecClient()
     for t, res in run(con, client, _tickers(ticker)).items():
-        typer.echo(f"{t}: selected={res['selected']} new={res['new']} "
-                   f"amendments_excluded={res['amendments']} pages_read={res['pages']}")
+        typer.echo(
+            f"{t}: selected={res['selected']} new={res['new']} "
+            f"amendments_excluded={res['amendments']} pages_read={res['pages']}"
+        )
     typer.echo(f"SEC requests made: {http.REQUEST_COUNT}")
 
 
@@ -60,8 +63,10 @@ def fetch(ticker: str | None = TickerOpt) -> None:
 
     con = _con()
     counts = run(con, http.SecClient(), _tickers(ticker))
-    typer.echo(f"downloaded={counts['downloaded']} already_cached={counts['already_cached']} "
-               f"quarantined={counts['quarantined']}")
+    typer.echo(
+        f"downloaded={counts['downloaded']} already_cached={counts['already_cached']} "
+        f"quarantined={counts['quarantined']}"
+    )
     typer.echo(f"SEC requests made: {http.REQUEST_COUNT}")
 
 
@@ -86,7 +91,18 @@ def chunk(ticker: str | None = TickerOpt, form: str | None = FormOpt) -> None:
 @app.command()
 def embed(ticker: str | None = TickerOpt) -> None:
     """Embed chunks not yet in the embedding cache."""
-    _todo("embed")
+    import time
+
+    from fd.embed import embed as run
+
+    t0 = time.time()
+
+    def progress(done: int, total: int) -> None:
+        if done == total or done % 320 == 0:
+            typer.echo(f"  embedded {done}/{total} ({time.time() - t0:.0f}s)")
+
+    counts = run(_con(), _tickers(ticker) if ticker else None, progress=progress)
+    typer.echo(f"distinct chunks considered={counts['considered']} newly embedded={counts['embedded']}")
 
 
 @app.command()

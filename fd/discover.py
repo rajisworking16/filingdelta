@@ -74,8 +74,9 @@ def select_latest(rows: list[dict]) -> tuple[list[dict], int]:
     amendments = sum(r["form"] in {f + "/A" for f in config.FORMS} for r in rows)
     chosen: list[dict] = []
     for form, n in config.KEEP_LATEST.items():
-        same = sorted((r for r in rows if r["form"] == form), key=lambda r: (r["filingDate"], r["accessionNumber"]),
-                      reverse=True)
+        same = sorted(
+            (r for r in rows if r["form"] == form), key=lambda r: (r["filingDate"], r["accessionNumber"]), reverse=True
+        )
         chosen.extend(same[:n])
     return chosen, amendments
 
@@ -84,8 +85,13 @@ def filing_url(cik: int, accession: str, primary_doc: str) -> str:
     return f"https://www.sec.gov/Archives/edgar/data/{cik}/{accession.replace('-', '')}/{primary_doc}"
 
 
-def discover_company(con: duckdb.DuckDBPyConnection, client: SecClient | None, ticker: str,
-                     raw_dir: Path = config.RAW_DIR, today: date | None = None) -> dict:
+def discover_company(
+    con: duckdb.DuckDBPyConnection,
+    client: SecClient | None,
+    ticker: str,
+    raw_dir: Path = config.RAW_DIR,
+    today: date | None = None,
+) -> dict:
     """Discover one company's filings. Returns counts for logging."""
     today = today or date.today()
     cik = config.COMPANIES[ticker]
@@ -106,16 +112,29 @@ def discover_company(con: duckdb.DuckDBPyConnection, client: SecClient | None, t
         con.execute(
             "INSERT OR IGNORE INTO filings (cik, ticker, form, accession, filed_date, report_date, primary_doc, "
             "url, fiscal_period) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
-            [f"{cik:010d}", ticker, r["form"], r["accessionNumber"], r["filingDate"], report,
-             r["primaryDocument"], filing_url(cik, r["accessionNumber"], r["primaryDocument"]),
-             fiscal_period(report, fye)],
+            [
+                f"{cik:010d}",
+                ticker,
+                r["form"],
+                r["accessionNumber"],
+                r["filingDate"],
+                report,
+                r["primaryDocument"],
+                filing_url(cik, r["accessionNumber"], r["primaryDocument"]),
+                fiscal_period(report, fye),
+            ],
         )
     after = con.execute("SELECT count(*) FROM filings WHERE ticker = ?", [ticker]).fetchone()[0]
     return {"selected": len(chosen), "new": after - before, "amendments": amendments, "pages": pages_read}
 
 
-def discover(con: duckdb.DuckDBPyConnection, client: SecClient | None, tickers: list[str],
-             raw_dir: Path = config.RAW_DIR, today: date | None = None) -> dict[str, dict]:
+def discover(
+    con: duckdb.DuckDBPyConnection,
+    client: SecClient | None,
+    tickers: list[str],
+    raw_dir: Path = config.RAW_DIR,
+    today: date | None = None,
+) -> dict[str, dict]:
     results = {}
     with stage_run(con, "discover") as run:
         for t in tickers:

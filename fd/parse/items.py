@@ -119,7 +119,7 @@ def _target_matches(head: Heading, target: str, form: str) -> bool:
 
 
 def _section_text(lines: list[str], start: int, end: int, head: Heading) -> tuple[str, int]:
-    body = lines[start + 1:end]
+    body = lines[start + 1 : end]
     # Heading split across two lines: "ITEM 1A." then "RISK FACTORS".
     if not head.title and body and len(body[0]) < 100 and body[0] != TABLE_MARKER and not body[0].endswith("."):
         body = body[1:]
@@ -139,20 +139,38 @@ def extract_item(lines: list[str], heads: list[Heading], target: str, form: str)
         if best is None or len(text) > len(best[1]):
             best = (h.line_no, text, tables)
     if best is None:
-        return SectionResult(target, "quarantined", reason="item_not_found",
-                             detail=f"no heading for {form} item {target}")
+        return SectionResult(
+            target, "quarantined", reason="item_not_found", detail=f"no heading for {form} item {target}"
+        )
     _, text, tables = best
     if not text.strip():
-        return SectionResult(target, "quarantined", tables_dropped=tables, reason="item_empty",
-                             detail="heading found but no text before the next heading")
+        return SectionResult(
+            target,
+            "quarantined",
+            tables_dropped=tables,
+            reason="item_empty",
+            detail="heading found but no text before the next heading",
+        )
     if len(text) < config.MIN_SECTION_CHARS:
         if EXHIBIT_REFERENCE.search(text):
-            return SectionResult(target, "quarantined", text=text, tables_dropped=tables,
-                                 reason="incorporated_by_reference", detail=text[:300])
+            return SectionResult(
+                target,
+                "quarantined",
+                text=text,
+                tables_dropped=tables,
+                reason="incorporated_by_reference",
+                detail=text[:300],
+            )
         if REFERENCE_PHRASES.search(text):
             return SectionResult(target, "ok_reference", text=text, tables_dropped=tables)
-        return SectionResult(target, "quarantined", text=text, tables_dropped=tables, reason="item_empty",
-                             detail=f"only {len(text)} chars and no reference language: {text[:200]}")
+        return SectionResult(
+            target,
+            "quarantined",
+            text=text,
+            tables_dropped=tables,
+            reason="item_empty",
+            detail=f"only {len(text)} chars and no reference language: {text[:200]}",
+        )
     return SectionResult(target, "ok", text=text, tables_dropped=tables)
 
 

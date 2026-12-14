@@ -54,14 +54,38 @@ def test_fiscal_period_none_when_missing():
 # runs offline.
 REAL_CASES = [
     # ticker, accession, fiscalYearEnd, reportDate, expected, evidence
-    ("WMT", "0000104169-25-000191", "0131", date(2025, 10, 31), ("FY2026", "Q3"),
-     "cover: quarterly period ended October 31, 2025; 'nine months ended'; 'third quarter of fiscal 2026'"),
-    ("WMT", "0000104169-26-000102", "0131", date(2026, 4, 30), ("FY2027", "Q1"),
-     "cover: quarterly period ended April 30, 2026; only 'three months ended'"),
-    ("WMT", "0000104169-26-000154", "0131", date(2026, 7, 31), ("FY2027", "Q2"),
-     "cover: quarterly period ended July 31, 2026; 'six months ended'"),
-    ("WMT", "0000104169-26-000174", "0131", date(2026, 10, 31), ("FY2027", "Q3"),
-     "cover: quarterly period ended October 31, 2026; 'nine months ended'"),
+    (
+        "WMT",
+        "0000104169-25-000191",
+        "0131",
+        date(2025, 10, 31),
+        ("FY2026", "Q3"),
+        "cover: quarterly period ended October 31, 2025; 'nine months ended'; 'third quarter of fiscal 2026'",
+    ),
+    (
+        "WMT",
+        "0000104169-26-000102",
+        "0131",
+        date(2026, 4, 30),
+        ("FY2027", "Q1"),
+        "cover: quarterly period ended April 30, 2026; only 'three months ended'",
+    ),
+    (
+        "WMT",
+        "0000104169-26-000154",
+        "0131",
+        date(2026, 7, 31),
+        ("FY2027", "Q2"),
+        "cover: quarterly period ended July 31, 2026; 'six months ended'",
+    ),
+    (
+        "WMT",
+        "0000104169-26-000174",
+        "0131",
+        date(2026, 10, 31),
+        ("FY2027", "Q3"),
+        "cover: quarterly period ended October 31, 2026; 'nine months ended'",
+    ),
 ]
 
 
