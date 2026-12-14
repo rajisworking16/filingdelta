@@ -8,7 +8,7 @@ import pytest
 from fd import config
 from fd.answer import ADVICE_REFUSAL, ask, is_advice_question, parse_model_json
 from fd.chunk import chunk_id
-from fd.retrieve import detect_tickers, plan_query
+from fd.retrieve import detect_tickers, plan_query, query_text
 
 SPEC = config.embed_spec("search_document")
 
@@ -136,3 +136,16 @@ def test_ticker_filter_applied_in_search(seeded):
     gen = FakeGen(json.dumps({"refused": False, "answer": "Vendors [C1].", "citations": ["C1"]}))
     r = ask(seeded, "What supply chain risk does Target describe?", generate_fn=gen, embed_fn=fake_embed)
     assert {c["ticker"] for c in r.context} == {"TGT"}
+
+
+def test_query_text_strips_filters():
+    assert query_text("What new risk about rare earth elements did Best Buy add in its latest 10-K?") == (
+        "What new risk about rare earth elements did add ?"
+    )
+    assert query_text("What does Lowe's say about Pro customers?") == "What does say about Pro customers?"
+    assert query_text("Walmart") == "Walmart"  # never embed an empty string
+
+
+def test_quarter_alone_does_not_force_10q(seeded):
+    assert plan_query(seeded, "What guidance did Walmart give for the first quarter of 2026?").form is None
+    assert plan_query(seeded, "What did Walmart say in its 10-Q?").form == "10-Q"

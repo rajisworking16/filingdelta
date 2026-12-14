@@ -1,0 +1,3 @@
+# Golden set, TUNING split. Only Pranav adds items here, after verifying each against the filing text.
+# An item counts only when BOTH verified_by and verified_date are set. Split rule: see fd/evals/golden.py.
+[]

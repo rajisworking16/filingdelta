@@ -44,3 +44,6 @@ target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/build_drafts.py" = ["E501"]  # data table of exact phrases from filings

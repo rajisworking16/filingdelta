@@ -12,7 +12,8 @@ headings ("ITEM 1A." | "RISK FACTORS") and the table of contents inside tables, 
 dropping every table would drop the headings. A table counts as layout when it has at
 most one non-empty row, or when any row reads like an Item/Part heading.
 
-Lines that are only a page number or "Table of Contents" are dropped.
+Lines that are only a page number or "Table of Contents", and running page footers like
+"TARGET CORPORATION 2025 Form 10-K 14", are dropped.
 """
 
 from __future__ import annotations
@@ -31,6 +32,9 @@ PAGE_NOISE = re.compile(
     r"^(?:\d{1,3}|[ivxlc]{1,6}|page \d+(?: of \d+)?|table of contents|\(?back to (?:index|contents|top)\)?)$",
     re.I,
 )
+# Running page headers/footers: a short line naming the form and ending in a page number,
+# e.g. "TARGET CORPORATION 2025 Form 10-K 14", "Fiscal 2025 Form 10-K 11", "Walmart Inc. | 2026 Form 10-K | 25".
+PAGE_FOOTER = re.compile(r"^(?=.{0,90}$).*\bform 10-[kq]\b.*?\b\d{1,3}$", re.I)
 HEADING_ROW = re.compile(r"^(?:item|part)\s*[0-9ivx]", re.I)
 WS = re.compile(r"[ \t\r\f\v    ​]+")
 
@@ -70,7 +74,7 @@ def html_to_lines(html: bytes | str) -> list[str]:
     lines = []
     for raw in text.split("\n"):
         line = WS.sub(" ", raw).strip()
-        if not line or PAGE_NOISE.match(line):
+        if not line or PAGE_NOISE.match(line) or PAGE_FOOTER.match(line):
             continue
         lines.append(line)
     return lines

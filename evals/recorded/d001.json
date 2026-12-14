@@ -1,0 +1,96 @@
+{
+  "id": "d001",
+  "source": "drafts",
+  "question": "By what percentage did Amazon's International segment sales increase in 2025?",
+  "plan_log": [
+    "tickers=['AMZN'] (detected by alias rules)",
+    "form=any"
+  ],
+  "context": [
+    {
+      "label": "C1",
+      "accession": "0001018724-26-000004",
+      "item": "7",
+      "para_idx": 33,
+      "chunk_id": "998b3d4cce898fd0ef1e5b0ec5f6b003a01b499a42d508506e530630f68b7f97",
+      "text": "International sales increased 13% in 2025, compared to the prior year. The sales growth primarily reflects increased unit sales, including sales by third-party sellers, advertising sales, and subscription services. Increased unit sales were driven largely by our continued focus on price, selection, and convenience for our customers, including from our fast shipping offers. Changes in foreign exchange rates increased International net sales by $4.9 billion in 2025.",
+      "ticker": "AMZN",
+      "form": "10-K",
+      "filed_date": "2026-02-06",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm",
+      "status": null
+    },
+    {
+      "label": "C2",
+      "accession": "0001018724-25-000123",
+      "item": "I-2",
+      "para_idx": 24,
+      "chunk_id": "4a945364a6d995d82694d1f6b79a84b37e27c3182abc98941afba9d0fe7d2781",
+      "text": "International sales increased 14% in Q3 2025, and 12% for the nine months ended September 30, 2025 compared to the comparable prior year periods. The sales growth primarily reflects increased unit sales, including sales by third-party sellers, advertising sales, and subscription services. Increased unit sales were driven largely by our continued focus on price, selection, and convenience for our customers, including from our fast shipping offers. Changes in foreign exchange rates increased International net sales by $1.5 billion for Q3 2025, and by $2.2 billion for the nine months ended September 30, 2025.",
+      "ticker": "AMZN",
+      "form": "10-Q",
+      "filed_date": "2025-10-31",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872425000123/amzn-20250930.htm",
+      "status": null
+    },
+    {
+      "label": "C3",
+      "accession": "0001018724-26-000014",
+      "item": "I-2",
+      "para_idx": 24,
+      "chunk_id": "65f56fda2200f90e289511ba312ee1345412d32d4a5b95eef4f8df34bcfa4256",
+      "text": "International sales increased 19% in Q1 2026 compared to the comparable prior year period. The sales growth primarily reflects increased unit sales, including sales by third-party sellers, advertising sales, and subscription services. Increased unit sales were driven largely by our continued focus on price, selection, and convenience for our customers, including from our fast shipping offers. Changes in foreign exchange rates increased International net sales by $2.5 billion for Q1 2026.",
+      "ticker": "AMZN",
+      "form": "10-Q",
+      "filed_date": "2026-04-30",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000014/amzn-20260331.htm",
+      "status": null
+    },
+    {
+      "label": "C4",
+      "accession": "0001018724-25-000004",
+      "item": "7",
+      "para_idx": 33,
+      "chunk_id": "8263c557b63366444bd986cf7ad27c00557b8336c95f10a50819b0e5268ce216",
+      "text": "International sales increased 9% in 2024, compared to the prior year. The sales growth primarily reflects increased unit sales, including sales by third-party sellers, advertising sales, and subscription services. Increased unit sales were driven largely by our continued focus on price, selection, and convenience for our customers, including from our fast shipping offers. Changes in foreign exchange rates reduced International net sales by $1.8 billion in 2024.",
+      "ticker": "AMZN",
+      "form": "10-K",
+      "filed_date": "2025-02-07",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872425000004/amzn-20241231.htm",
+      "status": null
+    },
+    {
+      "label": "C5",
+      "accession": "0001018724-24-000008",
+      "item": "7",
+      "para_idx": 33,
+      "chunk_id": "33f75fe775fa3547dc3ce274cfc3491373418446cf3830c4e22fba4f7b629211",
+      "text": "International sales increased 11% in 2023, compared to the prior year. The sales growth primarily reflects increased unit sales, primarily by third-party sellers, advertising sales, and subscription services. Increased unit sales were driven largely by our continued focus on price, selection, and convenience for our customers, including from our shipping offers. Changes in foreign exchange rates increased International net sales by $88 million in 2023.",
+      "ticker": "AMZN",
+      "form": "10-K",
+      "filed_date": "2024-02-02",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872424000008/amzn-20231231.htm",
+      "status": null
+    }
+  ],
+  "raw_output": "{\"refused\": false, \"answer\": \"13%\", \"citations\": [\"C1\"]}",
+  "expected": {
+    "refused": false,
+    "refusal_kind": null,
+    "citations": [
+      "C1"
+    ],
+    "validity": {
+      "valid": true,
+      "invalid": []
+    },
+    "support": {
+      "supported": true,
+      "unsupported": [],
+      "checked": [
+        "13%"
+      ],
+      "reason": ""
+    }
+  }
+}

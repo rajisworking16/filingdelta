@@ -1,0 +1,97 @@
+{
+  "id": "d003",
+  "source": "drafts",
+  "question": "According to Best Buy, how much would a 10% change in its markdown adjustment have affected fiscal 2026 net earnings?",
+  "plan_log": [
+    "tickers=['BBY'] (detected by alias rules)",
+    "change question: restricted to ['added', 'modified', 'removed'] in latest 10-K ['0000764478-26-000009']",
+    "form=10-K"
+  ],
+  "context": [
+    {
+      "label": "C1",
+      "accession": "0000764478-26-000009",
+      "item": "7",
+      "para_idx": 77,
+      "chunk_id": "f953b8c5bf7d05a9884f056e76c536e3b5567a9ea19d7310809d1396179fa2c3",
+      "text": "Effect if actual results differ from assumptions A 10% change in our markdown adjustment as of January 31, 2026, would have affected net earnings by approximately $9 million in fiscal 2026. The level of markdown adjustments has remained relatively stable over the last three fiscal years.",
+      "ticker": "BBY",
+      "form": "10-K",
+      "filed_date": "2026-03-18",
+      "url": "https://www.sec.gov/Archives/edgar/data/764478/000076447826000009/bby-20260131.htm",
+      "status": "modified"
+    },
+    {
+      "label": "C2",
+      "accession": "0000764478-26-000009",
+      "item": "7",
+      "para_idx": 68,
+      "chunk_id": "7feeabd5a0be72357141a32c510eca6fa782c4f6e05d7b0f14d94f9eb486882b",
+      "text": "Effect if actual results differ from assumptions A 10% change in our vendor funding deferral as of January 31, 2026, would have affected net earnings by approximately $45 million in fiscal 2026. The level of vendor funding deferral has remained relatively stable over the last three fiscal years.",
+      "ticker": "BBY",
+      "form": "10-K",
+      "filed_date": "2026-03-18",
+      "url": "https://www.sec.gov/Archives/edgar/data/764478/000076447826000009/bby-20260131.htm",
+      "status": "modified"
+    },
+    {
+      "label": "C3",
+      "accession": "0000764478-26-000009",
+      "item": "7",
+      "para_idx": 83,
+      "chunk_id": "5170554a3f4c84c9f2e5fa46437d7d9b2119b356a867b91fa693b69a030558e1",
+      "text": "Effect if actual results differ from assumptions A 10% change in the amount of services membership deferred revenue as of January 31, 2026, would have affected net earnings by approximately $42 million in fiscal 2026. The level of services membership deferred revenue has remained relatively stable over the last three fiscal years.",
+      "ticker": "BBY",
+      "form": "10-K",
+      "filed_date": "2026-03-18",
+      "url": "https://www.sec.gov/Archives/edgar/data/764478/000076447826000009/bby-20260131.htm",
+      "status": "modified"
+    },
+    {
+      "label": "C4",
+      "accession": "0000764478-26-000009",
+      "item": "7",
+      "para_idx": 27,
+      "chunk_id": "2818bed4c8a49ec3e136b25d8a7ed5ac72f2ee979ad7c3999ae40000b3210b02",
+      "text": "In fiscal 2026, revenue changes were primarily driven by our International segment, and operating income rate changes were primarily driven by our Domestic segment. Gross profit rate and SG&A rate changes in fiscal 2026 were driven by both of our segments. For further discussion of our Domestic and International segments, see Segment Performance Summary, below.",
+      "ticker": "BBY",
+      "form": "10-K",
+      "filed_date": "2026-03-18",
+      "url": "https://www.sec.gov/Archives/edgar/data/764478/000076447826000009/bby-20260131.htm",
+      "status": "added"
+    },
+    {
+      "label": "C5",
+      "accession": "0000764478-26-000009",
+      "item": "7",
+      "para_idx": 26,
+      "chunk_id": "0d049c338a51210d631f86b4aa7defe3980089fb19e2277a266ec5e7e55aa2dd",
+      "text": "Operating income rate increased in fiscal 2026, primarily due to lower goodwill and intangible asset impairments, partially offset by higher restructuring charges. Diluted EPS increased in fiscal 2026, primarily due to higher net earnings driven by lower goodwill and intangible asset impairments, partially offset by higher restructuring charges.",
+      "ticker": "BBY",
+      "form": "10-K",
+      "filed_date": "2026-03-18",
+      "url": "https://www.sec.gov/Archives/edgar/data/764478/000076447826000009/bby-20260131.htm",
+      "status": "added"
+    }
+  ],
+  "raw_output": "{\"refused\": false, \"answer\": \"approximately $9 million\", \"citations\": [\"C1\"]}",
+  "expected": {
+    "refused": false,
+    "refusal_kind": null,
+    "citations": [
+      "C1"
+    ],
+    "validity": {
+      "valid": true,
+      "invalid": []
+    },
+    "support": {
+      "supported": true,
+      "unsupported": [],
+      "checked": [
+        "$9 million"
+      ],
+      "reason": ""
+    }
+  }
+}

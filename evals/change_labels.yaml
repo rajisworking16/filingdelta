@@ -1,0 +1,3 @@
+# Hand labels for change detection (added | removed | modified | unchanged), written by `fd label-pairs`.
+# Only labels with labeled_by and labeled_date count. Split rule: same as the golden set (fd/evals/golden.py).
+[]

@@ -1,0 +1,95 @@
+{
+  "id": "d023",
+  "source": "drafts",
+  "question": "What new risk about rare earth elements did Best Buy add in its latest 10-K?",
+  "plan_log": [
+    "tickers=['BBY'] (detected by alias rules)",
+    "change question: restricted to ['added', 'modified', 'removed'] in latest 10-K ['0000764478-26-000009']",
+    "form=10-K"
+  ],
+  "context": [
+    {
+      "label": "C1",
+      "accession": "0000764478-26-000009",
+      "item": "1A",
+      "para_idx": 6,
+      "chunk_id": "b5c5d5fd1d899fa6280243852e490cc8858b091455afe15f08cc021e94ddc895",
+      "text": "Geopolitical tensions may provoke further retaliatory actions by our trading partners that may increase costs, disrupt our supply chain and/or impact our business operations. China maintains significant control over the majority of rare earth elements, which are essential elements in many electronic devices. Should China reinstate its export ban on rare earth elements or take other actions that restrict U.S. supply of these minerals, it would impact both the consumer electronics we sell and our business's underlying technological infrastructure.",
+      "ticker": "BBY",
+      "form": "10-K",
+      "filed_date": "2026-03-18",
+      "url": "https://www.sec.gov/Archives/edgar/data/764478/000076447826000009/bby-20260131.htm",
+      "status": "added"
+    },
+    {
+      "label": "C2",
+      "accession": "0000764478-26-000009",
+      "item": "1A",
+      "para_idx": 65,
+      "chunk_id": "a8f45bacf58aaf6c4f7a7fe03960062c413a5f72a76b8187ce78bf61d6561022",
+      "text": "Additionally, newly applicable and potential new or significantly revised state, provincial and federal laws and regulations in the jurisdictions in which we do business are expanding (and may further expand) our obligations to protect and honor the privacy and security of personal information, imposing new restrictions on the collection, use, sharing and retention of data and requiring additional implementation resources, all of which create incremental risk arising from a potential breach or compliance failure. The proliferation of new and updated privacy laws and regulations, including the rise of extreme data minimization legislation, has the potential to limit our ability to collect, use or share personal information and thus hinder our strategic and marketing efforts (e.g., Best Buy Ads and Best Buy's own efforts to communicate with consumers). We could be subject to heightened regulatory investigations, penalties and fines if a cybersecurity event or privacy violation is related to data or sensitive personal information that is regulated by laws such as, for example, the Health Insurance Portability and Accountability Act (HIPAA), the Personal Information Protection and Electronic Documents Act (PIPEDA), or the California Consumer Privacy Act (CCPA).",
+      "ticker": "BBY",
+      "form": "10-K",
+      "filed_date": "2026-03-18",
+      "url": "https://www.sec.gov/Archives/edgar/data/764478/000076447826000009/bby-20260131.htm",
+      "status": "added"
+    },
+    {
+      "label": "C3",
+      "accession": "0000764478-25-000007",
+      "item": "1A",
+      "para_idx": 54,
+      "chunk_id": "61a944f0c33656dc11f5b3d7ca978b904aa69fc4ed3f1fa66a8d354c42d1cef4",
+      "text": "\u200e We face a heightened risk of cybersecurity attacks or data security incidents, which could have a material adverse impact on our business. We utilize complex information technology platforms to operate our websites and mobile applications. If we fail to secure these systems against attacks, or fail to effectively configure, upgrade and maintain our hardware, software, network, and system infrastructure and improve the efficiency and resiliency of our systems, it could cause system interruptions and delays. Disruptions to these services, such as those caused by unforeseen traffic levels, malicious attacks by foreign governments, criminals or other non-state actors, other technical difficulties or events outside of our control, such as natural disasters, power or telecommunications failures or loss of critical data, could prevent us from accepting and fulfilling customer orders for products or services, which could have an adverse impact on our revenue, incur material costs and could adversely affect our reputation. If a cybersecurity event is related to data that is regulated, such as under HIPAA, GDPR or California Consumer Privacy Act, in addition to the direct business risks noted, we could be subject to additional regulatory investigations, penalties and fines.",
+      "ticker": "BBY",
+      "form": "10-K",
+      "filed_date": "2025-03-19",
+      "url": "https://www.sec.gov/Archives/edgar/data/764478/000076447825000007/bby-20250201x10k.htm",
+      "status": "removed"
+    },
+    {
+      "label": "C4",
+      "accession": "0000764478-26-000009",
+      "item": "1A",
+      "para_idx": 8,
+      "chunk_id": "ae22e22d83e9e7c96499366cd2feeecdecb9b08982d9d3d257d96fb5072ff72f",
+      "text": "Catastrophic events could adversely affect our operating results. Catastrophic events, including those driven or intensified by climate change, pose a growing risk to our operating results and financial performance. The frequency and severity of natural disasters or extreme weather events (such as storms, blizzards, extreme temperatures, earthquakes, hurricanes, floods, fires and droughts) are increasing in many of our key markets, particularly in our three largest states by total sales (California, Texas and Florida). We may experience other catastrophic events beyond natural disasters, including pandemics, civil unrest, power loss, telecommunications failures, software and hardware malfunctions, terrorism (including related cyber threats) and other acts of violence. Additionally, the locations where we do business could continue to be the subject of unrest and national attention, which impacts our ability to operate. The adverse effects of these events may be amplified should multiple events occur simultaneously, such as a natural disaster during a pandemic.",
+      "ticker": "BBY",
+      "form": "10-K",
+      "filed_date": "2026-03-18",
+      "url": "https://www.sec.gov/Archives/edgar/data/764478/000076447826000009/bby-20260131.htm",
+      "status": "modified"
+    },
+    {
+      "label": "C5",
+      "accession": "0000764478-26-000009",
+      "item": "1A",
+      "para_idx": 69,
+      "chunk_id": "577f72a19274526c30ac9c2dc4011a916ed2d4670bc84e0e4488fca83b44d96d",
+      "text": "\u2022increased legal and regulatory exposure resulting from new and expanding business areas (e.g., Best Buy Marketplace and Best Buy Ads), especially the potential impact of the unsettled legal landscape relating to third-party marketplaces and retail media networks;",
+      "ticker": "BBY",
+      "form": "10-K",
+      "filed_date": "2026-03-18",
+      "url": "https://www.sec.gov/Archives/edgar/data/764478/000076447826000009/bby-20260131.htm",
+      "status": "added"
+    }
+  ],
+  "raw_output": "{\"refused\": false, \"answer\": \"China maintaining significant control over the majority of rare earth elements and the potential impact of China reinstating its export ban on rare earth elements or taking other actions that restrict U.S. supply of these minerals would impact both the consumer electronics Best Buy sells and its business's underlying technological infrastructure.\", \"citations\": [\"C1\"]}",
+  "expected": {
+    "refused": false,
+    "refusal_kind": null,
+    "citations": [
+      "C1"
+    ],
+    "validity": {
+      "valid": true,
+      "invalid": []
+    },
+    "support": {
+      "supported": true,
+      "unsupported": [],
+      "checked": [],
+      "reason": ""
+    }
+  }
+}

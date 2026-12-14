@@ -1,0 +1,17 @@
+{
+  "id": "d038",
+  "source": "drafts",
+  "question": "Is Costco overvalued compared to Target?",
+  "plan_log": [
+    "advice pre-filter: refused before retrieval"
+  ],
+  "context": [],
+  "raw_output": null,
+  "expected": {
+    "refused": true,
+    "refusal_kind": "advice",
+    "citations": [],
+    "validity": null,
+    "support": null
+  }
+}

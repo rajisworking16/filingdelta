@@ -1,0 +1,29 @@
+# Tier 1 gate: runs on every pull request and every push to main.
+# No Ollama and no network access to sec.gov: unit, parser-on-fixtures, idempotency, diff and
+# citation-checker tests, replay of recorded LLM outputs, then the eval gate (freshness + thresholds).
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  tier1:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+      - name: Lint
+        run: ruff check .
+      - name: Tests (no Ollama, includes replay of evals/recorded/)
+        run: pytest -q -m "not ollama"
+      - name: Eval gate
+        run: fd gate

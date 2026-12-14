@@ -1,0 +1,95 @@
+{
+  "id": "d022",
+  "source": "drafts",
+  "question": "What did Walmart add to its risk factors about AI and cybersecurity in its latest 10-K?",
+  "plan_log": [
+    "tickers=['WMT'] (detected by alias rules)",
+    "change question: restricted to ['added', 'modified', 'removed'] in latest 10-K ['0000104169-26-000055']",
+    "form=10-K"
+  ],
+  "context": [
+    {
+      "label": "C1",
+      "accession": "0000104169-26-000055",
+      "item": "1A",
+      "para_idx": 42,
+      "chunk_id": "ce9780732acd85881b5b4276cca0dd920eab2a9bf57bac1eac6685de505769e3",
+      "text": "Continued advancements and increased use of AI have intensified existing cybersecurity risks by enabling faster and more automated attack techniques, lowering the barrier to creating sophisticated threats, and further compressing the time in which we must detect and respond to potential threats. Advances in AI are also creating novel categories of cyber threats in which attackers use AI systems to autonomously conduct reconnaissance, generate and tailor exploit code, harvest credentials, craft highly convincing social-engineering content, and execute large-scale intrusion or extortion campaigns with minimal human involvement. As noted above, some of our information systems and those of our third-party service providers have experienced cybersecurity incidents or breaches, including during fiscal 2026, and, although to date they have not had a material adverse effect on our operating results or business, there can be no assurance of a similar result in the future.",
+      "ticker": "WMT",
+      "form": "10-K",
+      "filed_date": "2026-03-13",
+      "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131.htm",
+      "status": "added"
+    },
+    {
+      "label": "C2",
+      "accession": "0000104169-26-000055",
+      "item": "1A",
+      "para_idx": 37,
+      "chunk_id": "c979438e138fd44adcd2ebff4333dc279c7bfe9a2e9435bd550576d44ddf90ec",
+      "text": "When integrating and introducing AI technologies into our platforms, processes and systems, we may be exposed to new or expanded liabilities and risks due to elevated governmental scrutiny and monitoring, litigation, data privacy risks and compliance issues in a disparate and at times conflicting regulatory environment, all of which could negatively affect our financial performance and business reputation.",
+      "ticker": "WMT",
+      "form": "10-K",
+      "filed_date": "2026-03-13",
+      "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131.htm",
+      "status": "added"
+    },
+    {
+      "label": "C3",
+      "accession": "0000104169-26-000055",
+      "item": "1A",
+      "para_idx": 41,
+      "chunk_id": "13c9739becadc72673215f966cc9e9854086e9cf1f582b709bc1e77708496527",
+      "text": "Cyber threats are rapidly evolving and those threats and the means for disrupting or obtaining access to information systems or information stored in digital and other storage media are becoming increasingly sophisticated and frequent, and in some cases, they may lead to successful attacks. Unauthorized activities directed against information systems and devices, whether our own or those of our third-party service providers and vendors, have resulted in cybersecurity incidents, including malware, ransomware, denial of service attacks or phishing incidents. We expect that our information systems and those of our third-party service providers, vendors and suppliers will continue to experience such attacks in the future, which could include disruptions to our supply chain system. Cyberattacks and threat actors can be sponsored by particular nation-states, or be the work of sophisticated criminal organizations, insiders (including our associates or contractors) or third parties, each with a wide range of motives and expertise. We and the businesses with which we interact have experienced and continue to experience incidents and threats to data and information systems. These incidents and threats have included and are likely to continue to include both random and targeted cyberattacks, computer viruses, phishing incidents, worms, bot attacks, ransomware or other destructive or disruptive software and attempts to misappropriate customer information, including credit card and payment information, and cause system failures and disruptions. The use of remote work infrastructure in recent years has also increased the possible attack surfaces to be exploited. Our logging capabilities, or the logging capabilities of third parties, are also not always complete or sufficiently detailed, affecting our ability to fully investigate and understand the scope of security events.",
+      "ticker": "WMT",
+      "form": "10-K",
+      "filed_date": "2026-03-13",
+      "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131.htm",
+      "status": "modified"
+    },
+    {
+      "label": "C4",
+      "accession": "0000104169-26-000055",
+      "item": "1A",
+      "para_idx": 4,
+      "chunk_id": "34d351c75d5f05b3cc5a9084da436d1c8fe623df55fabe5a3f23da3674079b7f",
+      "text": "The success of this strategy is further subject to the related risks discussed in this Item 1A. With the interconnected components of this enterprise strategy and an increasing allocation of capital expenditures focused on these initiatives, changes in customer or member perceptions about our reputation in general, or our failure to successfully execute on individual components of this strategy may adversely affect our market position, net sales and financial performance, which could also result in impairment charges to intangible assets or other long-lived assets. In addition, a greater concentration of eCommerce sales, including increasing online grocery sales and the increasing role of AI-enabled platforms in product search, discovery, advertising and purchasing, could result in a reduction in the amount of traffic in our stores and clubs, which would, in turn, reduce the opportunities for cross-store or cross-club sales of merchandise that such traffic creates and could reduce our sales within our stores and clubs and materially adversely affect our financial performance.",
+      "ticker": "WMT",
+      "form": "10-K",
+      "filed_date": "2026-03-13",
+      "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131.htm",
+      "status": "modified"
+    },
+    {
+      "label": "C5",
+      "accession": "0000104169-25-000021",
+      "item": "1A",
+      "para_idx": 41,
+      "chunk_id": "b5c2c95167ab65b12d08cdad3a5666f1f3201dc74e26bc76eb5138e3f38245f7",
+      "text": "As noted above, some of our information systems and those of our third-party service providers have experienced cybersecurity incidents or breaches, including during fiscal 2025, and, although to date they have not had a material adverse effect on our operating results or business, there can be no assurance of a similar result in the future.",
+      "ticker": "WMT",
+      "form": "10-K",
+      "filed_date": "2025-03-14",
+      "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm",
+      "status": "removed"
+    }
+  ],
+  "raw_output": "{\"refused\": false, \"answer\": \"Walmart added that continued advancements and increased use of AI have intensified existing cybersecurity risks by enabling faster and more automated attack techniques, lowering the barrier to creating sophisticated threats, and further compressing the time in which we must detect and respond to potential threats. Additionally, AI is creating novel categories of cyber threats, such as attackers using AI systems to autonomously conduct reconnaissance, generate and tailor exploit code, harvest credentials, craft highly convincing social-engineering content, and execute large-scale intrusion or extortion campaigns with minimal human involvement.\", \"citations\": [\"C1\"]}",
+  "expected": {
+    "refused": false,
+    "refusal_kind": null,
+    "citations": [
+      "C1"
+    ],
+    "validity": {
+      "valid": true,
+      "invalid": []
+    },
+    "support": {
+      "supported": true,
+      "unsupported": [],
+      "checked": [],
+      "reason": ""
+    }
+  }
+}

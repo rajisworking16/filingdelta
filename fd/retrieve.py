@@ -7,8 +7,11 @@ a second, so no vector index is needed.
 Rule-based query planning (no LLM, every decision logged in the returned plan):
 - Ticker filter: company names from config.TICKER_ALIASES (case-insensitive) or tickers
   written in UPPERCASE.
-- Form: "10-Q"/"quarter" -> 10-Q, "10-K"/"annual" -> 10-K, else no filter (a change
+- Form: "10-Q"/"quarterly report" -> 10-Q, "10-K"/"annual" -> 10-K, else no filter (a change
   question defaults to 10-K, whose year-over-year diff is what "compared to last year" means).
+- Query text: company names and form words become filters above, so they're stripped from
+  the text we embed (otherwise "Best Buy ... latest 10-K" makes every Best Buy paragraph look
+  similar and drowns the topic words).
 - Change questions ("added", "new risk", "removed", "changed", "compared to last year"):
   restricted to chunk_diffs rows with status added/modified/removed for the latest filing of
   that form for the company. Removed paragraphs are searched in the previous filing's text.
@@ -30,7 +33,7 @@ CHANGE_WORDS = re.compile(
     r"year over year|what's new|what is new)\b",
     re.I,
 )
-Q_WORDS = re.compile(r"\b(10-?q|quarter(?:ly)?)\b", re.I)
+Q_WORDS = re.compile(r"\b(10-?q|quarterly reports?)\b", re.I)  # not bare "quarter": 10-Ks give quarterly guidance
 K_WORDS = re.compile(r"\b(10-?k|annual)\b", re.I)
 CHANGE_STATUSES = ["added", "modified", "removed"]
 
@@ -66,6 +69,26 @@ def detect_tickers(question: str) -> list[str]:
         if name_hit or re.search(rf"\b{ticker}\b", question):
             found.append(ticker)
     return found
+
+
+FILTER_WORDS = re.compile(
+    r"\b(?:in|from) (?:its|their|the) (?:latest |most recent |newest )?(?:10-?[kq]|annual report|quarterly report)\b|"
+    r"\b(?:(?:its|their|the) )?(?:latest|most recent|newest)\b|\b10-?[kq]s?\b|\bannual reports?\b|"
+    r"\bquarterly reports?\b",
+    re.I,
+)
+
+
+def query_text(question: str) -> str:
+    """The text to embed: the question minus company names and form words (already filters)."""
+    text = question
+    for names in config.TICKER_ALIASES.values():
+        for n in sorted(names, key=len, reverse=True):
+            text = re.sub(rf"(?<![\w']){re.escape(n)}(?:'s|\u2019s)?(?![\w])", " ", text, flags=re.I)
+    text = re.sub(rf"\b(?:{'|'.join(config.COMPANIES)})\b", " ", text)
+    text = FILTER_WORDS.sub(" ", text)
+    text = re.sub(r"\s+", " ", text).strip()
+    return text or question
 
 
 def plan_query(
@@ -115,7 +138,7 @@ def search(
     """Top-k chunks by cosine similarity, honouring the plan's filters."""
     plan = plan or plan_query(con, question, ticker, form)
     embed_fn = embed_fn or (lambda texts: llm.embed(texts, kind="query"))
-    qvec = embed_fn([question])[0]
+    qvec = embed_fn([query_text(question)])[0]
     spec = config.embed_spec("search_document")
     tickers = plan.tickers or None
     if plan.change_mode or statuses:

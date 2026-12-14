@@ -1,0 +1,100 @@
+{
+  "id": "d002",
+  "source": "drafts",
+  "question": "What net sales guidance did Amazon give for the first quarter of 2026?",
+  "plan_log": [
+    "tickers=['AMZN'] (detected by alias rules)",
+    "form=any"
+  ],
+  "context": [
+    {
+      "label": "C1",
+      "accession": "0001018724-26-000004",
+      "item": "7",
+      "para_idx": 66,
+      "chunk_id": "d438d4eef76f40ad806cbfad1016d512a0f59e94cacdff614b41392f891ca685",
+      "text": "First Quarter 2026 Guidance \u2022Net sales are expected to be between $173.5 billion and $178.5 billion, or to grow between 11% and 15% compared with first quarter 2025. This guidance anticipates a favorable impact of approximately 180 basis points from foreign exchange rates.",
+      "ticker": "AMZN",
+      "form": "10-K",
+      "filed_date": "2026-02-06",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm",
+      "status": null
+    },
+    {
+      "label": "C2",
+      "accession": "0001018724-26-000014",
+      "item": "I-2",
+      "para_idx": 54,
+      "chunk_id": "81c714913760ffe6ed25151d295b18b030547941484c24a0e4f4853051e39326",
+      "text": "Second Quarter 2026 Guidance \u2022Net sales are expected to be between $194.0 billion and $199.0 billion, or to grow between 16% and 19% compared with second quarter 2025. This guidance anticipates an unfavorable impact of approximately 10 basis points from foreign exchange rates. \u2022Operating income is expected to be between $20.0 billion and $24.0 billion, compared with $19.2 billion in second quarter 2025. \u2022This guidance assumes that Prime Day occurs in second quarter 2026. \u2022This guidance assumes, among other things, that no additional business acquisitions, restructurings, or legal settlements are concluded.",
+      "ticker": "AMZN",
+      "form": "10-Q",
+      "filed_date": "2026-04-30",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000014/amzn-20260331.htm",
+      "status": null
+    },
+    {
+      "label": "C3",
+      "accession": "0001018724-25-000004",
+      "item": "7",
+      "para_idx": 71,
+      "chunk_id": "e15e4fada02861b19cd940f097e5746f76d03528e3fd1de2be39e254b67942b3",
+      "text": "First Quarter 2025 Guidance \u2022Net sales are expected to be between $151.0 billion and $155.5 billion, or to grow between 5% and 9% compared with first quarter 2024. This guidance anticipates an unusually large, unfavorable impact of approximately $2.1 billion, or 150 basis points, from foreign exchange rates. Also, as a reminder, in first quarter 2024 the impact from Leap Year added approximately $1.5 billion in net sales. \u2022Operating income is expected to be between $14.0 billion and $18.0 billion, compared with $15.3 billion in first quarter 2024. \u2022This guidance assumes, among other things, that no additional business acquisitions, restructurings, or legal settlements are concluded.",
+      "ticker": "AMZN",
+      "form": "10-K",
+      "filed_date": "2025-02-07",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872425000004/amzn-20241231.htm",
+      "status": null
+    },
+    {
+      "label": "C4",
+      "accession": "0001018724-26-000026",
+      "item": "I-2",
+      "para_idx": 56,
+      "chunk_id": "32a0e11677da903bc3287953c3c8da7d6c90607905ad789a2974d2768a8a3527",
+      "text": "Third Quarter 2026 Guidance \u2022Net sales are expected to be between $197.0 billion and $202.0 billion, or to grow between 9% and 12% compared with third quarter 2025. Excluding the impact of Prime Day in both 2025 and 2026, third quarter 2026 year-over-year growth would be nearly 400 basis points higher. This guidance anticipates an unfavorable impact of approximately 80 basis points from foreign exchange rates.",
+      "ticker": "AMZN",
+      "form": "10-Q",
+      "filed_date": "2026-07-31",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000026/amzn-20260630.htm",
+      "status": null
+    },
+    {
+      "label": "C5",
+      "accession": "0001018724-24-000008",
+      "item": "7",
+      "para_idx": 71,
+      "chunk_id": "cefc8becc4344ea69a56edd8fefb582ef5bfe7919f863ac7e385361d24f67d0f",
+      "text": "First Quarter 2024 Guidance \u2022Net sales are expected to be between $138.0 billion and $143.5 billion, or to grow between 8% and 13% compared with first quarter 2023. This guidance anticipates a favorable impact of approximately 40 basis points from foreign exchange rates.",
+      "ticker": "AMZN",
+      "form": "10-K",
+      "filed_date": "2024-02-02",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872424000008/amzn-20231231.htm",
+      "status": null
+    }
+  ],
+  "raw_output": "{\"refused\": false, \"answer\": \"Net sales are expected to be between $173.5 billion and $178.5 billion, or to grow between 11% and 15% compared with first quarter 2025.\", \"citations\": [\"C1\"]}",
+  "expected": {
+    "refused": false,
+    "refusal_kind": null,
+    "citations": [
+      "C1"
+    ],
+    "validity": {
+      "valid": true,
+      "invalid": []
+    },
+    "support": {
+      "supported": true,
+      "unsupported": [],
+      "checked": [
+        "$173.5 billion",
+        "$178.5 billion",
+        "11%",
+        "15%",
+        "2025"
+      ],
+      "reason": ""
+    }
+  }
+}

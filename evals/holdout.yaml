@@ -1,0 +1,3 @@
+# Golden set, HELD-OUT split. Never look at these results while tuning thresholds or prompts.
+# Only Pranav adds items here, after verifying each against the filing text. Split rule: fd/evals/golden.py.
+[]

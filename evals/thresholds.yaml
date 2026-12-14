@@ -1,0 +1,12 @@
+# Eval gate thresholds. Every value starts null ("not gated").
+# Set them only after a full `make evals` run, from the TUNING split only, at or a little below the measured
+# value, and record the date and the results file next to each one. Never set them from holdout numbers.
+split: tuning
+metrics:
+  recall_at_5:            {min: null, set_on: null, from_results: null}
+  citation_validity:      {min: null, set_on: null, from_results: null}
+  citation_support:       {min: null, set_on: null, from_results: null}
+  correct_refusal_rate:   {min: null, set_on: null, from_results: null}
+  false_refusal_rate:     {max: null, set_on: null, from_results: null}
+  change_precision_macro: {min: null, set_on: null, from_results: null}
+  change_recall_macro:    {min: null, set_on: null, from_results: null}

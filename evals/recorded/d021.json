@@ -1,0 +1,95 @@
+{
+  "id": "d021",
+  "source": "drafts",
+  "question": "What new risk about integrating AI technologies did Walmart add in its latest 10-K?",
+  "plan_log": [
+    "tickers=['WMT'] (detected by alias rules)",
+    "change question: restricted to ['added', 'modified', 'removed'] in latest 10-K ['0000104169-26-000055']",
+    "form=10-K"
+  ],
+  "context": [
+    {
+      "label": "C1",
+      "accession": "0000104169-26-000055",
+      "item": "1A",
+      "para_idx": 37,
+      "chunk_id": "c979438e138fd44adcd2ebff4333dc279c7bfe9a2e9435bd550576d44ddf90ec",
+      "text": "When integrating and introducing AI technologies into our platforms, processes and systems, we may be exposed to new or expanded liabilities and risks due to elevated governmental scrutiny and monitoring, litigation, data privacy risks and compliance issues in a disparate and at times conflicting regulatory environment, all of which could negatively affect our financial performance and business reputation.",
+      "ticker": "WMT",
+      "form": "10-K",
+      "filed_date": "2026-03-13",
+      "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131.htm",
+      "status": "added"
+    },
+    {
+      "label": "C2",
+      "accession": "0000104169-26-000055",
+      "item": "1A",
+      "para_idx": 42,
+      "chunk_id": "ce9780732acd85881b5b4276cca0dd920eab2a9bf57bac1eac6685de505769e3",
+      "text": "Continued advancements and increased use of AI have intensified existing cybersecurity risks by enabling faster and more automated attack techniques, lowering the barrier to creating sophisticated threats, and further compressing the time in which we must detect and respond to potential threats. Advances in AI are also creating novel categories of cyber threats in which attackers use AI systems to autonomously conduct reconnaissance, generate and tailor exploit code, harvest credentials, craft highly convincing social-engineering content, and execute large-scale intrusion or extortion campaigns with minimal human involvement. As noted above, some of our information systems and those of our third-party service providers have experienced cybersecurity incidents or breaches, including during fiscal 2026, and, although to date they have not had a material adverse effect on our operating results or business, there can be no assurance of a similar result in the future.",
+      "ticker": "WMT",
+      "form": "10-K",
+      "filed_date": "2026-03-13",
+      "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131.htm",
+      "status": "added"
+    },
+    {
+      "label": "C3",
+      "accession": "0000104169-26-000055",
+      "item": "1A",
+      "para_idx": 4,
+      "chunk_id": "34d351c75d5f05b3cc5a9084da436d1c8fe623df55fabe5a3f23da3674079b7f",
+      "text": "The success of this strategy is further subject to the related risks discussed in this Item 1A. With the interconnected components of this enterprise strategy and an increasing allocation of capital expenditures focused on these initiatives, changes in customer or member perceptions about our reputation in general, or our failure to successfully execute on individual components of this strategy may adversely affect our market position, net sales and financial performance, which could also result in impairment charges to intangible assets or other long-lived assets. In addition, a greater concentration of eCommerce sales, including increasing online grocery sales and the increasing role of AI-enabled platforms in product search, discovery, advertising and purchasing, could result in a reduction in the amount of traffic in our stores and clubs, which would, in turn, reduce the opportunities for cross-store or cross-club sales of merchandise that such traffic creates and could reduce our sales within our stores and clubs and materially adversely affect our financial performance.",
+      "ticker": "WMT",
+      "form": "10-K",
+      "filed_date": "2026-03-13",
+      "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131.htm",
+      "status": "modified"
+    },
+    {
+      "label": "C4",
+      "accession": "0000104169-26-000055",
+      "item": "1A",
+      "para_idx": 1,
+      "chunk_id": "ec15483fa089239174f534ae20b255e10bcf0da2cee34d3d1c489b2e949e7744",
+      "text": "Strategic Risks Failure to successfully execute our omnichannel strategy and the cost of our investments in eCommerce and technology may materially adversely affect our market position, net sales and financial performance.",
+      "ticker": "WMT",
+      "form": "10-K",
+      "filed_date": "2026-03-13",
+      "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131.htm",
+      "status": "modified"
+    },
+    {
+      "label": "C5",
+      "accession": "0000104169-26-000055",
+      "item": "1A",
+      "para_idx": 38,
+      "chunk_id": "3f11946c9707f86ea79e5a4acf4db81b4ea36abe25dc692d5b7a482340fa869f",
+      "text": "Some of the various technology systems and services on which we rely are provided and managed by an increasing number of third-party service providers. To the extent either our or such other third-party systems and services do not perform or function as anticipated, whether because of an inherent flaw in the technology, faulty implementation or a cybersecurity incident, such failure can significantly interfere with our ability to meet our customers' changing expectations. Any disruption or failure on our part to provide attractive, user-friendly and secure digital platforms that offer a wide assortment of merchandise and services at competitive prices and with low cost and rapid delivery options and that continually meet the changing expectations of online shoppers and developments in online, digital, and agentic merchandising and related technology in a cost-efficient manner could place us at a competitive disadvantage, result in the loss of eCommerce and other sales, harm our reputation with customers, have a material adverse impact on the growth of our eCommerce business globally and have a material adverse impact on our business and results of operations.",
+      "ticker": "WMT",
+      "form": "10-K",
+      "filed_date": "2026-03-13",
+      "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131.htm",
+      "status": "modified"
+    }
+  ],
+  "raw_output": "{\"refused\": false, \"answer\": \"Walmart may be exposed to new or expanded liabilities and risks due to elevated governmental scrutiny and monitoring, litigation, data privacy risks and compliance issues in a disparate and at times conflicting regulatory environment when integrating and introducing AI technologies into their platforms, processes and systems.\", \"citations\": [\"C1\"]}",
+  "expected": {
+    "refused": false,
+    "refusal_kind": null,
+    "citations": [
+      "C1"
+    ],
+    "validity": {
+      "valid": true,
+      "invalid": []
+    },
+    "support": {
+      "supported": true,
+      "unsupported": [],
+      "checked": [],
+      "reason": ""
+    }
+  }
+}

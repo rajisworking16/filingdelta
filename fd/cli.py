@@ -166,12 +166,79 @@ def status() -> None:
 
 
 @app.command()
-def evals() -> None:
-    """Run local evals against Ollama (Tier 2)."""
-    _todo("evals")
+def evals(
+    record: int = typer.Option(0, "--record", help="Also record N draft items (and all verified items) for CI replay"),
+    ragas: bool = typer.Option(False, "--ragas", help="Optional Ragas run (not implemented in v1)"),
+) -> None:
+    """Run local evals against Ollama (Tier 2). Writes evals/results/{timestamp}.json."""
+    from fd.evals.run import run_evals, write_results
+
+    if ragas:
+        typer.echo("--ragas: not implemented in v1 (optional, never gating)")
+    results = run_evals(_con(), record_drafts=record)
+    path = write_results(results)
+    c = results["counts"]
+    typer.echo(f"wrote {path.relative_to(path.parents[2])}")
+    typer.echo(
+        f"verified items: tuning={c['verified_tuning']} holdout={c['verified_holdout']} stale={c['stale_items']}"
+    )
+    if c["verified_total"] == 0:
+        typer.echo("eval metrics: null (0 verified items)")
 
 
 @app.command()
 def gate() -> None:
     """CI eval gate (Tier 1): freshness + thresholds, no network."""
-    _todo("gate")
+    from fd.evals.gate import main
+
+    raise typer.Exit(main())
+
+
+@app.command()
+def metrics() -> None:
+    """Compute pipeline metrics from the database; write evals/results/pipeline_metrics.json."""
+    import json
+
+    from fd import config
+    from fd.evals.run import git_commit, pipeline_runtime
+    from fd.metrics import pipeline_metrics
+
+    con = _con()
+    m = pipeline_metrics(con)
+    m["runtime"] = pipeline_runtime(con)
+    m["git_commit"] = git_commit()
+    out = config.EVALS_DIR / "results" / "pipeline_metrics.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(m, indent=2, default=str) + "\n")
+    typer.echo(json.dumps(m, indent=2, default=str))
+    typer.echo(f"wrote {out}")
+
+
+@app.command("show-chunk")
+def show_chunk(accession: str, item: str, para_idx: int) -> None:
+    """Print one paragraph with its chunk_id and sec.gov link (for verifying golden items)."""
+    con = _con()
+    row = con.execute(
+        "SELECT c.chunk_id, c.text, f.ticker, f.form, f.filed_date, f.url "
+        "FROM chunks c JOIN filings f USING (accession) "
+        "WHERE c.accession = ? AND c.item = ? AND c.para_idx = ?",
+        [accession, item, para_idx],
+    ).fetchone()
+    if row is None:
+        typer.echo("no such chunk")
+        raise typer.Exit(1)
+    cid, text, t, form, filed, url = row
+    typer.echo(f"{t} {form} filed {filed}  {accession} item {item} para {para_idx}\nchunk_id: {cid}\n{url}\n\n{text}")
+
+
+@app.command("label-pairs")
+def label_pairs(
+    n: int = typer.Option(20, "--n", help="Pairs to show this session"),
+    labeled_by: str = typer.Option(..., "--by", prompt="Your name (stored as labeled_by)"),
+) -> None:
+    """Hand-label change-detection pairs. You type every label; nothing is labeled automatically."""
+    from fd import config
+    from fd.evals.label_pairs import label_session
+
+    added = label_session(_con(), n, labeled_by, config.EVALS_DIR / "change_labels.yaml")
+    typer.echo(f"saved {added} labels to evals/change_labels.yaml")

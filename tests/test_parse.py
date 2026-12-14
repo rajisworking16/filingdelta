@@ -98,6 +98,14 @@ def test_page_numbers_and_toc_lines_dropped():
     assert html_to_lines(_html("<p>12</p><p>Table of Contents</p><p>Body text.</p>")) == ["Body text."]
 
 
+def test_running_page_footers_dropped():
+    html = _html(
+        "<p>TARGET CORPORATION 2025 Form 10-K 14</p><p>Fiscal 2025 Form 10-K 11</p>"
+        "<p>Walmart Inc. | 2026 Form 10-K | 25</p><p>See our Form 10-K for the year ended January 31, 2026.</p>"
+    )
+    assert html_to_lines(html) == ["See our Form 10-K for the year ended January 31, 2026."]
+
+
 def test_sentence_mentioning_item_is_not_a_heading():
     body = (
         "<p>ITEM 7. MANAGEMENT'S DISCUSSION</p>"
