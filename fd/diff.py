@@ -21,7 +21,7 @@ For each filing and target item:
 For `added` rows, `similarity` holds the best similarity to any leftover previous paragraph
 (a nearest neighbour, not a match), which is what threshold labeling needs.
 
-MODIFIED_THRESHOLD is a PLACEHOLDER until tuned against hand labels.
+MODIFIED_THRESHOLD was tuned on the tuning split of evals/change_labels.yaml (see fd/config.py).
 """
 
 from __future__ import annotations
@@ -200,7 +200,7 @@ def diff(
     counts = {"diffed": 0, "baseline": 0}
     with stage_run(con, "diff") as run:
         run.rows_in = len(targets)
-        run.note(f"threshold={threshold} (placeholder until tuned)")
+        run.note(f"threshold={threshold}")
         for accession, item, ticker, form in targets:
             result = diff_filing(con, accession, item, spec, threshold)
             counts[result] += 1

@@ -188,3 +188,11 @@ def test_committed_golden_items_are_honest_and_in_the_right_split():
         assert text.splitlines()[0].startswith("# UNVERIFIED: AI-drafted candidates.")
         for d in yaml.safe_load(text) or []:
             assert d.get("verified_by") is None and d.get("verified_date") is None
+
+
+def test_gate_reads_only_timestamped_run_files(tmp_path):
+    from fd.evals.gate import newest_results
+
+    for name in ("20261214T150930.json", "20261214T160000.json", "pipeline_metrics.json", "threshold_sweep.json"):
+        (tmp_path / name).write_text("{}")
+    assert newest_results(tmp_path).name == "20261214T160000.json"

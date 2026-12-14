@@ -1,3 +1,667 @@
-# Hand labels for change detection (added | removed | modified | unchanged), written by `fd label-pairs`.
+# Change-detection labels (added | removed | modified | unchanged). Written by scripts/ai_change_labels.py.
+# Labeled by Claude (AI) on 2026-12-14 at Pranav's request. NOT human-reviewed.
 # Only labels with labeled_by and labeled_date count. Split rule: same as the golden set (fd/evals/golden.py).
-[]
+- id: cp_3a126dd5aa
+  accession: 0000354950-25-000085
+  prev_accession: 0000354950-24-000062
+  item: '7'
+  chunk_id: ca9eb48f108ac6d72b0008eb13279447352ca6c69317c7e0283ebb59e3328ef6
+  prev_chunk_id: null
+  similarity_at_labeling: 0.6705
+  label: added
+  reason: 'HD credit facilities: mostly the new Dec 2024 facility reduction; the renewal sentence rolled forward from a prior
+    paragraph that has its own counterpart'
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_6f77e2b1c1
+  accession: 0001104659-26-032325
+  prev_accession: 0001558370-25-003413
+  item: '7'
+  chunk_id: 09684a3f5c19efcd899647c29aac084cb824bd3d227c1ce0783517f61a0e9e25
+  prev_chunk_id: null
+  similarity_at_labeling: 0.6682
+  label: added
+  reason: 'DG: new WOTC expiration paragraph'
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_86720f54e6
+  accession: 0001104659-26-108926
+  prev_accession: 0001104659-26-078236
+  item: I-2
+  chunk_id: f39000dfd5d1ad6408e766ad874b2ace35bc7e86ec186ed2ee4c7d17074ef178
+  prev_chunk_id: null
+  similarity_at_labeling: 0.579
+  label: added
+  reason: 'KR: new Giant Eagle merger announcement'
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_c3b83b95ae
+  accession: 0000027419-25-000018
+  prev_accession: 0000027419-24-000032
+  item: '7'
+  chunk_id: 436ef2460c137828b904d2791ea6c4394896886b66465efec4cc0d1225e2675b
+  prev_chunk_id: null
+  similarity_at_labeling: 0.6943
+  label: added
+  reason: 'TGT: new 2024 accomplishment bullets (Target Plus, reimagined Target Circle)'
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_2792f38b9e
+  accession: 0000935703-25-000015
+  prev_accession: 0000935703-24-000011
+  item: 1A
+  chunk_id: 0d32d32cf73a9d54afe41c1e4899254fad03d8b6ae9c3d909376b9743ff8f054
+  prev_chunk_id: null
+  similarity_at_labeling: 0.7163
+  label: added
+  reason: 'DLTR: new paragraph on retaliatory tariffs'
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_3f49626048
+  accession: 0000764478-26-000009
+  prev_accession: 0000764478-25-000007
+  item: 1A
+  chunk_id: 949c597b21a33ec0826a3f9c70fd9bc5774b2bd83e0e7b9d74553d2d8df78024
+  prev_chunk_id: null
+  similarity_at_labeling: 0.7334
+  label: modified
+  reason: 'BBY: rewritten lead-in of the exclusive-brand product risk; the old ''greater exposure to product-related risks''
+    wording is gone from the current filing'
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_254bacf554
+  accession: 0000764478-25-000007
+  prev_accession: 0000764478-24-000010
+  item: '7'
+  chunk_id: 5160e628f065ef0e43b0fb7c2576d767c2bab3530d7c89d90aa5645352a35fdf
+  prev_chunk_id: null
+  similarity_at_labeling: 0.7354
+  label: added
+  reason: 'BBY: new Best Buy Health goodwill impairment'
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_7eb8f3f4f6
+  accession: 0001558370-25-004267
+  prev_accession: 0001558370-24-004603
+  item: '7'
+  chunk_id: 04a5f0ad3251b1c275ba761b5698fb70dffb33b20025161c56c9f01e47f74f20
+  prev_chunk_id: null
+  similarity_at_labeling: 0.7483
+  label: modified
+  reason: 'KR: alternative-profit bullet rolled forward ($1.3B in 2023 -> $1.35B in 2024; prior filing para 17)'
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_4a524b946c
+  accession: 0001104659-26-037723
+  prev_accession: 0001558370-25-004267
+  item: '7'
+  chunk_id: d58a8f722a3fd7c0a120fd9e864a262422b68500a5a1e8fbff3952b3760d1085
+  prev_chunk_id: null
+  similarity_at_labeling: 0.7479
+  label: added
+  reason: 'KR: new Key Performance Indicators paragraph; the non-GAAP paragraph it resembles still exists separately'
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_5933f53588
+  accession: 0000104169-25-000021
+  prev_accession: 0000104169-24-000056
+  item: 1A
+  chunk_id: ace7acd42b83a9b17ee1ee24838d43dfc02f09e30591e4b52154e655d46887c4
+  prev_chunk_id: null
+  similarity_at_labeling: 0.7048
+  label: added
+  reason: 'WMT: new AI-integration risk sentence (absent from the prior 10-K)'
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_f47aaf0f21
+  accession: 0000060667-25-000049
+  prev_accession: 0000060667-24-000033
+  item: '7'
+  chunk_id: 2cb46432905e6a1668915345e7c569d2cc45a07a3a46d9b59ae5b0ac4da3bf69
+  prev_chunk_id: null
+  similarity_at_labeling: 0.7832
+  label: added
+  reason: 'LOW: new ROIC footnote on the Canadian sale (no such footnote in the prior 10-K)'
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_9e43ec5756
+  accession: 0000764478-25-000007
+  prev_accession: 0000764478-24-000010
+  item: 1A
+  chunk_id: 84c58e7f31c646647ad41927da8512cc94b98946d83773808980eb97864389d4
+  prev_chunk_id: null
+  similarity_at_labeling: 0.7934
+  label: added
+  reason: 'BBY: new trade-restrictions sentence (absent from the prior 10-K)'
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_900cb13423
+  accession: 0000935703-26-000109
+  prev_accession: 0000935703-26-000065
+  item: I-2
+  chunk_id: 1a4ea4eb5f4a869193222a6c3c72c399002b8033fa545f43cbbc10426fb0c01a
+  prev_chunk_id: null
+  similarity_at_labeling: 0.7526
+  label: added
+  reason: 'DLTR: new tariff-refund reinvestment cost expectation'
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_473af81b78
+  accession: 0000764478-25-000007
+  prev_accession: 0000764478-24-000010
+  item: '7'
+  chunk_id: 3622b6a298bd96110bcf886bad80b22044ee76d751e6cfc24adf93d7a4fe5b3f
+  prev_chunk_id: null
+  similarity_at_labeling: 0.7922
+  label: added
+  reason: 'BBY: new ''operational efficiency'' fiscal 2026 priority (no strategic-priority text in the prior 10-K)'
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_cbc8128eec
+  accession: 0000104169-25-000021
+  prev_accession: 0000104169-24-000056
+  item: 1A
+  chunk_id: 00dc8d65f4a677762fc347f4e70c893abdd5618da643a2044875ba7ed28702fa
+  prev_chunk_id: null
+  similarity_at_labeling: 0.7559
+  label: added
+  reason: 'WMT: one carried-over sentence plus a mostly new independent-contractor risk'
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_3178c70642
+  accession: 0000060667-26-000029
+  prev_accession: 0000060667-25-000049
+  item: '7'
+  chunk_id: b1923a2538c8913631a160e3e19ac1532eec99f76e37cc98122ed718456efafd
+  prev_chunk_id: null
+  similarity_at_labeling: 0.787
+  label: added
+  reason: 'LOW: new Total Home progress paragraph'
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_f5c19d837c
+  accession: 0001104659-26-108926
+  prev_accession: 0001104659-26-078236
+  item: I-2
+  chunk_id: 287c4d73aca1f753b337c4efc2ce8f439f02dd58ba568f502247c04f9c81032d
+  prev_chunk_id: null
+  similarity_at_labeling: 0.758
+  label: modified
+  reason: 'KR: recurring ''FIFO gross margin rate excluding fuel'' paragraph rolled forward to the second quarter'
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_f6bcd970bf
+  accession: 0000027419-26-000022
+  prev_accession: 0000027419-25-000126
+  item: I-2
+  chunk_id: 1a835b7558662f50a385267b800ff51bc7c24c1b818d3bdf9670a067eb960b3d
+  prev_chunk_id: null
+  similarity_at_labeling: 0.8304
+  label: added
+  reason: 'TGT: new Adjusted SG&A non-GAAP footnote (no Adjusted SG&A in the prior 10-Q)'
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_abc01c3d02
+  accession: 0000764478-26-000009
+  prev_accession: 0000764478-25-000007
+  item: '7'
+  chunk_id: d698f5415dce65b16d5a2252ae2f904d5750a5b4f9e649dea4623efbb7085002
+  prev_chunk_id: null
+  similarity_at_labeling: 0.8234
+  label: added
+  reason: 'BBY: new store-closure restructuring paragraph'
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_ecb2f293fd
+  accession: 0001558370-25-004267
+  prev_accession: 0001558370-24-004603
+  item: '7'
+  chunk_id: cc61e5879b92d7a9b904554886e4200ec0ec8e6b0d5ee724db6d9f373cd5ee85
+  prev_chunk_id: null
+  similarity_at_labeling: 0.8248
+  label: modified
+  reason: 'KR: recurring OG&A adjusted-items bullet rolled forward to 2024'
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_6b309f25cb
+  accession: 0001628280-26-019436
+  prev_accession: 0000354950-25-000085
+  item: '7'
+  chunk_id: 76c66535c42aa971f07e2b1f5da20f7e15c2bbf803e37b1f4bd8a519840f1727
+  prev_chunk_id: null
+  similarity_at_labeling: 0.8321
+  label: modified
+  reason: 'HD: executive summary rolled forward to fiscal 2025'
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_10a8f399d9
+  accession: 0000935703-26-000065
+  prev_accession: 0000935703-25-000105
+  item: I-2
+  chunk_id: 380a68671e94c3b3d9d4da2be0c88c4a9409e89e393c3c6c7c983fd9b88f5784
+  prev_chunk_id: null
+  similarity_at_labeling: 0.8059
+  label: added
+  reason: 'DLTR: new standalone TSA income section (prior 10-Q had TSA only in a bullet list that persists)'
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_469cc8c87c
+  accession: 0000027419-25-000018
+  prev_accession: 0000027419-24-000032
+  item: '7'
+  chunk_id: 5ab3fd827433940c36558790997b7fcd4b95d208e5a232de09fc83517a54e406
+  prev_chunk_id: null
+  similarity_at_labeling: 0.8112
+  label: modified
+  reason: 'TGT: recurring same-day fulfillment highlight bullet updated (60% -> 65%)'
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_5d08000334
+  accession: 0000935703-26-000065
+  prev_accession: 0000935703-25-000105
+  item: I-2
+  chunk_id: 77320a6a6822d71740b30068f6f5db54e4645d5f557b8ff8e35ad89de44f22f2
+  prev_chunk_id: null
+  similarity_at_labeling: 0.825
+  label: modified
+  reason: 'DLTR: multi-price assortment / merchandising paragraph rewritten'
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_242c89a6be
+  accession: 0000027419-25-000018
+  prev_accession: 0000027419-24-000032
+  item: 1A
+  chunk_id: d854f4ef4f5b768bf4089e4ca0f652d8a82ef370ea6aea47c06b47c60eee1bb5
+  prev_chunk_id: null
+  similarity_at_labeling: 0.8577
+  label: added
+  reason: 'TGT: new litigation risk factor (absent from the prior 10-K)'
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_9f62ff62b4
+  accession: 0000764478-25-000007
+  prev_accession: 0000764478-24-000010
+  item: '7'
+  chunk_id: cb168d223f9723e6d3d4fa7e5d041e80823ba841f20615d264b4640ea3365d99
+  prev_chunk_id: null
+  similarity_at_labeling: 0.8922
+  label: modified
+  reason: 'BBY: Domestic revenue discussion rolled forward (prior filing para 20)'
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_179d31e418
+  accession: 0000060667-26-000130
+  prev_accession: 0000060667-26-000117
+  item: I-2
+  chunk_id: 34a0c21cd9610fc44211e140bf9ed82adaba4068c7c52dc7e775d1c6fe4161b2
+  prev_chunk_id: null
+  similarity_at_labeling: 0.8896
+  label: modified
+  reason: 'LOW: recurring Interest - Net line item, new quarter'
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_91f64af562
+  accession: 0000935703-26-000025
+  prev_accession: 0000935703-25-000015
+  item: '7'
+  chunk_id: 5b7942e77b7bbfbed6943da23b6ebe97328b794136f5bc6006cc118fd81fac6d
+  prev_chunk_id: null
+  similarity_at_labeling: 0.8973
+  label: modified
+  reason: 'DLTR: recurring interest expense line item, new year'
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_36aaa67275
+  accession: 0000027419-26-000053
+  prev_accession: 0000027419-26-000042
+  item: I-2
+  chunk_id: 85aaf40f97f428cb1156ee508e693845e0bf6cb9e2f24701afe52ae235dbfc17
+  prev_chunk_id: null
+  similarity_at_labeling: 0.8852
+  label: modified
+  reason: 'TGT: recurring gross-margin driver bullets, new quarter'
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_db5b8f3f1b
+  accession: 0001018724-25-000004
+  prev_accession: 0001018724-24-000008
+  item: '7'
+  chunk_id: 6fc3824036886f2a8b735d99278cead00d3fb6c909dd96f9dab7f4bdce554ed8
+  prev_chunk_id: null
+  similarity_at_labeling: 0.8943
+  label: modified
+  reason: 'AMZN: recurring International operating income explanation, new year'
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_c0dc1711d3
+  accession: 0000764478-26-000009
+  prev_accession: 0000764478-25-000007
+  item: 1A
+  chunk_id: e0f72319e94966248079eee7d25ca856ea8a0fa1374986f875096c5193316391
+  prev_chunk_id: null
+  similarity_at_labeling: 0.8615
+  label: modified
+  reason: 'BBY: litigation/regulatory bullets edited'
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_c1fe22da37
+  accession: 0000935703-26-000025
+  prev_accession: 0000935703-25-000015
+  item: '7'
+  chunk_id: 107ce8e96ac4557fffc742d765ec87b491446d690085d0059641c7afb848ad32
+  prev_chunk_id: null
+  similarity_at_labeling: 0.859
+  label: modified
+  reason: 'DLTR: recurring highlight bullets, new year'
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_3134b86339
+  accession: 0001628280-26-019436
+  prev_accession: 0000354950-25-000085
+  item: '7'
+  chunk_id: c81af7002c972f70331b15e28859708b253e0394e74124970f1b7be7e9427d34
+  prev_chunk_id: bca4ad3926ea20006f386b4c6da3acf9234f828019ee864531603b4721f8282e
+  similarity_at_labeling: 0.9288
+  label: modified
+  reason: 'HD: department comparable sales sentence, new year'
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_eded1ff9da
+  accession: 0000935703-25-000015
+  prev_accession: 0000935703-24-000011
+  item: '7'
+  chunk_id: 07bc9a497bec53085c10a8615c0b53413e024603d2b6db89cfb3ec9ed9919a33
+  prev_chunk_id: adeaed48a44346d6eef1bec0155a1feb883a2540c34e1f9f0bfc838afe6624df
+  similarity_at_labeling: 0.9099
+  label: modified
+  reason: 'DLTR: SG&A rate explanation, new year'
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_4934639cf1
+  accession: 0000027419-26-000053
+  prev_accession: 0000027419-26-000042
+  item: I-2
+  chunk_id: a746b9c0c512827ecd04ae35f7f0a4972b1a6cfebadbde7509e2a0cbc9ab06cb
+  prev_chunk_id: f35c38f9ed0a035746e5050020ec58497ae7d285c4d450c36560f4c5795a244b
+  similarity_at_labeling: 0.9298
+  label: modified
+  reason: 'TGT: recurring gross margin discussion (year-to-date block), new quarter'
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_11c05fbf59
+  accession: 0000764478-26-000009
+  prev_accession: 0000764478-25-000007
+  item: '7'
+  chunk_id: a0b3f464b5875a53155f118e72af87fdbc2f7e7c631f4ec543e7699dad018af8
+  prev_chunk_id: c82909dc87ee350f7735c4d36484f71d479f6bef34340f7008ad15316902d707
+  similarity_at_labeling: 0.9234
+  label: modified
+  reason: 'BBY: non-GAAP reconciliation lead-in edited'
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_e2db7646f3
+  accession: 0000935703-26-000065
+  prev_accession: 0000935703-25-000105
+  item: I-2
+  chunk_id: baca3cdac57766995f5fa521ed5a9f59b458f44278855ab0d6842f4ea12ed390
+  prev_chunk_id: fc40c920b2c2c3a81f4ca1e2f30a359d3754df2f39eadafdff062280e8800443
+  similarity_at_labeling: 0.9269
+  label: modified
+  reason: 'DLTR: Technology Investment paragraph rewritten'
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_08de1d5198
+  accession: 0000104169-25-000021
+  prev_accession: 0000104169-24-000056
+  item: '7'
+  chunk_id: f652366927c9398032150ab7c422ae88405173005ada25db26f3ed71cb011dad
+  prev_chunk_id: b1009102b49d76e92599a4132bd2c9289b02585d9ac75be2b9cbba19e5a5db68
+  similarity_at_labeling: 0.9209
+  label: modified
+  reason: 'WMT: contingent liabilities sentence, prior sentence dropped'
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_07095a1f65
+  accession: 0001104659-26-069205
+  prev_accession: 0001104659-25-118289
+  item: I-2
+  chunk_id: 4433f0c2f7a9821b29672045f6c427999b4967cd958df669d1bc599805cb20cc
+  prev_chunk_id: d2db4ce03d6c3b78a4ca7d8c388dc8674c046b2479f164e8d08e6f203dd557d3
+  similarity_at_labeling: 0.941
+  label: modified
+  reason: 'DG: tariff uncertainty paragraph updated with IEEPA refund claims'
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_cc66fe276a
+  accession: 0000354950-25-000085
+  prev_accession: 0000354950-24-000062
+  item: '7'
+  chunk_id: 877ee15a929f3e76f170f0dbd3fb2e3854d691fb8aa0366385ce344094862569
+  prev_chunk_id: 8acf10a872e72fc8df0da3a329a5caad432721a78e7c32888f29043785bf5dc4
+  similarity_at_labeling: 0.9336
+  label: modified
+  reason: 'HD: recurring financing activities paragraph, new year'
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_e8714c2612
+  accession: 0000104169-26-000174
+  prev_accession: 0000104169-26-000154
+  item: I-2
+  chunk_id: b6ca8a6d1610efaf8f713842097ae796bd0dfd9106c97406a32b5282449cc736
+  prev_chunk_id: 3b0fb49f01be49c1ad799c7465c2e46e35d0fe975578c2f9b51a141abc501d22
+  similarity_at_labeling: 0.9797
+  label: modified
+  reason: 'WMT: recurring share repurchase paragraph, new period'
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_ec014a6868
+  accession: 0000909832-25-000101
+  prev_accession: 0000909832-24-000049
+  item: '7'
+  chunk_id: d68bc4e236633923faf6b248f8c2ef423df22f0339a922acd931858607d6aef6
+  prev_chunk_id: 1c8d0e507a5ff6bfcaf4e90f43733ec6ff99b81dc0974ced2fc9abddf054db82
+  similarity_at_labeling: 0.9905
+  label: modified
+  reason: 'COST: overview paragraph lightly edited'
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_386c8bb039
+  accession: 0001018724-25-000004
+  prev_accession: 0001018724-24-000008
+  item: '7'
+  chunk_id: 1dcdb4d3d2173c59bb2d7040ba11cdaa9562651535ba8eed70bc50d5d62f1b9e
+  prev_chunk_id: 2d02b8fa5fa1adfe98ac6405baca0a5144a3efa546447df9265382b31cc644ef
+  similarity_at_labeling: 0.9906
+  label: modified
+  reason: 'AMZN: recurring finance lease footnote, new years'
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_595713dbb7
+  accession: 0000104169-26-000154
+  prev_accession: 0000104169-26-000102
+  item: I-2
+  chunk_id: 3829388139ecf7d3bf6675087a193ced37d1e041363d4332472729978030fec1
+  prev_chunk_id: 365824b26abdd2de2bca399f0348ba83c36d3f486680dc3f264add14315c1caf
+  similarity_at_labeling: 0.9847
+  label: modified
+  reason: 'WMT: recurring membership income paragraph, new period'
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_b6515b3033
+  accession: 0000060667-26-000130
+  prev_accession: 0000060667-26-000117
+  item: I-2
+  chunk_id: 3548059a9260354112959265193f21c122d7892a203ff34bca101979f8c5773a
+  prev_chunk_id: 5d604b8d66575833a5ae07817cc6718e003d198680b4b410e26d0719cea77a22
+  similarity_at_labeling: 0.9776
+  label: modified
+  reason: 'LOW: recurring executive overview, new quarter'
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_b151ad276c
+  accession: 0000935703-25-000015
+  prev_accession: 0000935703-24-000011
+  item: '7'
+  chunk_id: adce54a8b54a1e04b7f12e681de9422b61e0bbdf5a0a09838a046e0ca16c9df2
+  prev_chunk_id: 9602c940611ab77aa727e078fc7cc91dffa977eb370e99a48d610609805fba3a
+  similarity_at_labeling: 0.9914
+  label: modified
+  reason: 'DLTR: results of operations definitions lightly edited'
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_29d2e4b283
+  accession: 0001104659-26-037723
+  prev_accession: 0001558370-25-004267
+  item: '7'
+  chunk_id: null
+  prev_chunk_id: 9606c5f960f4e46d35458245b5dae59859df48d9e0823e080a11919b4cb4fd34
+  similarity_at_labeling: null
+  label: modified
+  reason: 'KR: prior highlight bullets have a rolled-forward counterpart in the current filing (para 11)'
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_b1b2d0f9ea
+  accession: 0000764478-26-000009
+  prev_accession: 0000764478-25-000007
+  item: 1A
+  chunk_id: null
+  prev_chunk_id: 84c58e7f31c646647ad41927da8512cc94b98946d83773808980eb97864389d4
+  similarity_at_labeling: null
+  label: removed
+  reason: 'BBY: trade-restrictions sentence dropped; its theme was folded into a rewritten geopolitical paragraph that has
+    its own counterpart'
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_d4091edd68
+  accession: 0000764478-25-000007
+  prev_accession: 0000764478-24-000010
+  item: 1A
+  chunk_id: null
+  prev_chunk_id: e41b0eaa08cb77c53a9f78540bff6c9c3147bb5931b177607de172111e32b6b6
+  similarity_at_labeling: null
+  label: modified
+  reason: 'BBY: warranty-exposure bullet rewritten into the ''greater exposure to product-related risks'' list (current para
+    38)'
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_f755d22b5a
+  accession: 0000104169-25-000021
+  prev_accession: 0000104169-24-000056
+  item: '7'
+  chunk_id: null
+  prev_chunk_id: 968a9136c3ac12988772b6e88f807a52dd00cb949140849b954adfe27527282f
+  similarity_at_labeling: null
+  label: modified
+  reason: 'WMT: divestiture bullets; Asda/Seiyu dropped, Massmart bullet kept (current para 5)'
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_b74223770c
+  accession: 0001628280-26-019436
+  prev_accession: 0000354950-25-000085
+  item: '7'
+  chunk_id: null
+  prev_chunk_id: 065dcddf5cf690573a07cfe24e9acfdb47cfa9d96a2962320fe9c95711cb5730
+  similarity_at_labeling: null
+  label: removed
+  reason: 'HD: SRS acquisition paragraph dropped; the GMS paragraph is a different deal'
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_9bf20f91a5
+  accession: 0000764478-26-000009
+  prev_accession: 0000764478-25-000007
+  item: 1A
+  chunk_id: null
+  prev_chunk_id: 88b95488af9719035fa26145381284cd7bbd4e477531e8f1bfb5b2c4b7f5ff80
+  similarity_at_labeling: null
+  label: modified
+  reason: 'BBY: supply chain risk list re-split; its content persists (current paras 36-37)'
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_81f1b713db
+  accession: 0000935703-26-000065
+  prev_accession: 0000935703-25-000105
+  item: I-2
+  chunk_id: null
+  prev_chunk_id: 5afbbfdddc0ad6945fcd0711b0e502df041d685326439ae4bd6fa542c0db05e4
+  similarity_at_labeling: null
+  label: modified
+  reason: 'DLTR: recurring investing-activities paragraph has a rolled-forward counterpart (current para 59)'
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_6585109045
+  accession: 0001018724-26-000026
+  prev_accession: 0001018724-26-000014
+  item: I-2
+  chunk_id: 6a208f1b0a98a5c93f494d927a964f48201c74ea4bc4e3e6c9f491551ead2dac
+  prev_chunk_id: 6a208f1b0a98a5c93f494d927a964f48201c74ea4bc4e3e6c9f491551ead2dac
+  similarity_at_labeling: 1.0
+  label: unchanged
+  reason: identical text
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_9416735a39
+  accession: 0000935703-26-000137
+  prev_accession: 0000935703-26-000109
+  item: I-2
+  chunk_id: ebdec57cf48bdca5c421a3abb1d0b7308fcaea121603f00439f23f5de59f2257
+  prev_chunk_id: ebdec57cf48bdca5c421a3abb1d0b7308fcaea121603f00439f23f5de59f2257
+  similarity_at_labeling: 1.0
+  label: unchanged
+  reason: identical text
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_adc75b6440
+  accession: 0000935703-26-000065
+  prev_accession: 0000935703-25-000105
+  item: I-2
+  chunk_id: d11b9dc874ecf304ab3519af2b25629b4d11079a92e71c0e7f053c5590a51a8f
+  prev_chunk_id: d11b9dc874ecf304ab3519af2b25629b4d11079a92e71c0e7f053c5590a51a8f
+  similarity_at_labeling: 1.0
+  label: unchanged
+  reason: identical text
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_84fe42b545
+  accession: 0000027419-25-000018
+  prev_accession: 0000027419-24-000032
+  item: '7'
+  chunk_id: 49564e1404237092f2d3660df6a1bbae7e47d0d9f4f83516e66d74d3cde0a4a2
+  prev_chunk_id: 49564e1404237092f2d3660df6a1bbae7e47d0d9f4f83516e66d74d3cde0a4a2
+  similarity_at_labeling: 1.0
+  label: unchanged
+  reason: identical text
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_a713592c5f
+  accession: 0000764478-26-000049
+  prev_accession: 0000764478-26-000042
+  item: I-2
+  chunk_id: cbdc71fdf2872e4393c92097fc56eedc41cd362c9a34ab6acff1bbcda67c44c3
+  prev_chunk_id: cbdc71fdf2872e4393c92097fc56eedc41cd362c9a34ab6acff1bbcda67c44c3
+  similarity_at_labeling: 1.0
+  label: unchanged
+  reason: identical text
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_0b04b55ff4
+  accession: 0000935703-26-000109
+  prev_accession: 0000935703-26-000065
+  item: I-2
+  chunk_id: 0b9b655f2b5ce7cda292fb3029c93aecebf2e9c7a409ca7863b257581fcff990
+  prev_chunk_id: 0b9b655f2b5ce7cda292fb3029c93aecebf2e9c7a409ca7863b257581fcff990
+  similarity_at_labeling: 1.0
+  label: unchanged
+  reason: identical text
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'
+- id: cp_420fadb8d0
+  accession: 0000909832-26-000051
+  prev_accession: 0000909832-26-000029
+  item: I-2
+  chunk_id: 4bf3b7695d42565adffab6fb4240c71edcd5aa05a44e249eccb2dd2ef97f4289
+  prev_chunk_id: 4bf3b7695d42565adffab6fb4240c71edcd5aa05a44e249eccb2dd2ef97f4289
+  similarity_at_labeling: 1.0
+  label: unchanged
+  reason: identical text
+  labeled_by: claude (AI, not human-reviewed)
+  labeled_date: '2026-12-14'

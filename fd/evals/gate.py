@@ -25,7 +25,8 @@ INACTIVE = "GATE: INACTIVE (0 verified golden items)"
 
 
 def newest_results(results_dir: Path) -> Path | None:
-    files = sorted(p for p in results_dir.glob("*.json") if p.name != "pipeline_metrics.json")
+    """Newest eval run file. Run files are named by timestamp (20261214T150930.json); others are ignored."""
+    files = sorted(p for p in results_dir.glob("*.json") if p.name[:1].isdigit())
     return files[-1] if files else None
 
 

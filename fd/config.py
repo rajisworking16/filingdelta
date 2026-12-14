@@ -84,7 +84,10 @@ def embed_spec(kind: str = "search_document") -> str:
 
 
 # --- Diff ---
-MODIFIED_THRESHOLD: float = 0.90  # PLACEHOLDER until tuned on hand labels (evals/change_labels.yaml)
+# Tuned 2026-12-14 on the TUNING split of evals/change_labels.yaml (47 AI-labeled pairs, not human-reviewed) with
+# scripts/tune_threshold.py -> evals/results/sweeps/threshold_sweep_tuning.json. Macro F1 peaked at 0.81 (0.822) as a
+# one-point spike; 0.85-0.86 is a plateau at 0.821, so 0.85 was chosen for stability. Holdout is reported by `fd evals`.
+MODIFIED_THRESHOLD: float = 0.85
 NEAR_MISS_MARGIN: float = 0.10  # lexical_ratio is recorded for pairs within this margin below the threshold
 
 # --- Retrieval ---

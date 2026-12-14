@@ -21,9 +21,8 @@ from fd.evals.golden import load_items
 KEYS = {"a": "added", "r": "removed", "m": "modified", "u": "unchanged"}
 
 
-def sample_pairs(con: duckdb.DuckDBPyConnection, n: int, exclude: set[str]) -> list[dict]:
-    """Deterministic sample: half near the threshold (modified and near-miss added), rest spread over statuses."""
-    thr = config.MODIFIED_THRESHOLD
+def all_pairs(con: duckdb.DuckDBPyConnection, thr: float = config.MODIFIED_THRESHOLD) -> list[dict]:
+    """Every chunk_diffs row as a labelable pair with a stable id (sha256 of accession|item|chunk|prev chunk)."""
     rows = con.execute(
         """SELECT d.accession, d.prev_accession, d.item, d.status, d.similarity,
                   CASE WHEN d.status = 'removed' THEN NULL ELSE d.chunk_id END AS chunk_id,
@@ -59,7 +58,12 @@ def sample_pairs(con: duckdb.DuckDBPyConnection, n: int, exclude: set[str]) -> l
                 :10
             ]
         )
-    pairs = [p for p in pairs if p["id"] not in exclude]
+    return pairs
+
+
+def sample_pairs(con: duckdb.DuckDBPyConnection, n: int, exclude: set[str]) -> list[dict]:
+    """Deterministic sample: half near the threshold (modified and near-miss added), rest spread over statuses."""
+    pairs = [p for p in all_pairs(con) if p["id"] not in exclude]
     near = sorted(
         (p for p in pairs if p["status"] in ("modified", "added") and p["similarity"] is not None),
         key=lambda p: (p["dist"], p["h"]),
@@ -70,6 +74,40 @@ def sample_pairs(con: duckdb.DuckDBPyConnection, n: int, exclude: set[str]) -> l
         pool = sorted((p for p in pairs if p["status"] == status and p["id"] not in chosen), key=lambda p: p["h"])
         rest += pool[: max(1, (n - len(near)) // 4)]
     return (near + rest)[:n]
+
+
+# Similarity bins for the threshold-tuning sample: (low, high, how many). Added and modified rows only.
+SIMILARITY_BINS: list[tuple[float, float, int]] = [
+    (0.0, 0.70, 4),
+    (0.70, 0.75, 6),
+    (0.75, 0.80, 7),
+    (0.80, 0.85, 7),
+    (0.85, 0.90, 8),
+    (0.90, 0.95, 8),
+    (0.95, 1.01, 6),
+]
+
+
+def sample_pairs_by_similarity(
+    con: duckdb.DuckDBPyConnection, exclude: set[str], bins=SIMILARITY_BINS, n_removed: int = 7, n_unchanged: int = 7
+) -> list[dict]:
+    """Deterministic sample spread across the whole similarity range, so a threshold can be tuned anywhere.
+
+    `sample_pairs` concentrates on the current threshold, which only tests a narrow window around it.
+    Within each bin, rows are taken in a fixed hash order (no hand-picking).
+    """
+    pairs = [p for p in all_pairs(con) if p["id"] not in exclude]
+    out: list[dict] = []
+    for lo, hi, k in bins:
+        pool = [
+            p
+            for p in pairs
+            if p["status"] in ("added", "modified") and p["similarity"] is not None and lo <= p["similarity"] < hi
+        ]
+        out += sorted(pool, key=lambda p: p["h"])[:k]
+    for status, k in (("removed", n_removed), ("unchanged", n_unchanged)):
+        out += sorted((p for p in pairs if p["status"] == status), key=lambda p: p["h"])[:k]
+    return out
 
 
 def _text(con, accession, item, chunk_id) -> str:
