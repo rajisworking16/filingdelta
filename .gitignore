@@ -1,0 +1,25 @@
+# secrets
+.env
+
+# data: raw filings, DuckDB file, caches
+data/
+data
+*.duckdb
+*.duckdb.wal
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# os / editors
+.DS_Store
+.vscode/
+.idea/
+
+# frontend (only if the optional UI gets built)
+node_modules/
+web/dist/
