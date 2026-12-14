@@ -10,3 +10,4 @@ One line per finished step. No metric values here.
 | step 3 | 2026-12-14 14:43 | a62618e | 66 passed, ruff clean | WMT 10-K chunked; no chunk over the word cap; long bold risk headings (>25 words) stay separate chunks, flagged for review |
 | step 4 | 2026-12-14 14:44 | ce86ffa | 71 passed + 1 ollama test, ruff clean | WMT 10-K embedded; second run embedded 0; truncate:false verified against real Ollama |
 | step 5 | 2026-12-14 14:49 | 0436a59 | 82 passed + 1 ollama test, ruff clean | WMT 10-K then 10-Q end to end; Q1 10-Q tagged vs prior Q3; spot-check found chunking bugs (AI_WORKFLOW row), fixed before chunking freeze |
+| step 6 | 2026-12-14 14:55 | c86c9ba | 94 passed + 1 ollama test, ruff clean | make run x2: requests ok (second run 0 downloads, 0 new embeddings); fd status added; remaining quarantine = BBY/KR 10-Qs omit Part II 1A; fiscal real cases for TGT KR DG BBY COST |
